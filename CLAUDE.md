@@ -1,6 +1,12 @@
 # chrischien.dev
 
-Personal portfolio for chrischien.dev, forked from craftzdog/craftzdog-homepage. Keep its visual identity: layout, animations, light/dark themes. Target sections: **Home, Works, Posts** only (Uses and Wallpapers are being removed).
+Personal portfolio for chrischien.dev, forked from craftzdog/craftzdog-homepage. Keep its visual identity: layout, animations, light/dark themes. Target sections: **Home, Works, Posts** only (Uses and Wallpapers are being removed; Works and Posts are to be renamed Builds and Notes in task 009, see `doc/ROADMAP.md`).
+
+## Project documents
+
+- `CLAUDE.md`: development rules and procedures.
+- `doc/BRAND_BRIEF.md`: branding, content and design requirements. Its original approved version is `doc/Chris_Chien_Branding_Brief_V4.pdf`; do not edit either one.
+- `doc/ROADMAP.md`: development priorities and progress tracking. Work on one roadmap task at a time, within its listed scope, and update its status in the same change.
 
 ## Requirements
 
