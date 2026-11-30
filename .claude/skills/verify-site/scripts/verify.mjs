@@ -13,7 +13,7 @@ const evidenceRoot = path.join(repo, '.verify', 'evidence')
 const statePath = path.join(runDir, 'state.json')
 const port = Number(process.env.VERIFY_PORT || 3123)
 const base = `http://127.0.0.1:${port}`
-const IDENTITY = 'Takuya Matsuyama' // h2 on the home page; proves we hit this app
+const IDENTITY = 'Chris Chien' // h2 on the home page; proves we hit this app
 
 const [cmd, ...rest] = process.argv.slice(2)
 const flags = new Set(rest.filter(a => a.startsWith('--')))

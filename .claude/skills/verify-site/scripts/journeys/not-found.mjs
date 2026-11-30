@@ -10,8 +10,6 @@ export default async function ({ page, base, step, shot, assert, note }) {
   await step('Return to home', async () => {
     await page.getByRole('link', { name: 'Return to home' }).click()
     await page.waitForURL(base + '/')
-    await page
-      .getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })
-      .waitFor()
+    await page.getByRole('heading', { level: 2, name: 'Chris Chien' }).waitFor()
   })
 }

@@ -9,9 +9,7 @@ export default async function ({ page, base, step, shot, assert, note }) {
   let before
   await step('open home (system scheme = dark)', async () => {
     await page.goto(base + '/')
-    await page
-      .getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })
-      .waitFor()
+    await page.getByRole('heading', { level: 2, name: 'Chris Chien' }).waitFor()
     before = await mode()
     note('mode', before)
     await shot('before')
@@ -36,9 +34,7 @@ export default async function ({ page, base, step, shot, assert, note }) {
   })
   await step('reload keeps the choice', async () => {
     await page.reload()
-    await page
-      .getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })
-      .waitFor()
+    await page.getByRole('heading', { level: 2, name: 'Chris Chien' }).waitFor()
     await page.waitForTimeout(400)
     const m = await mode()
     note('mode', m)

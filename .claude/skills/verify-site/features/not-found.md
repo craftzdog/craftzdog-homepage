@@ -18,7 +18,7 @@ Preconditions:
 - Doctor is healthy.
 
 - **Unknown route.** Run `verify.mjs drive not-found`. It opens `/this-page-does-not-exist`, notes `status: 404`, waits for the `Not found` h1, and saves `404.png`.
-- **Return home.** It clicks `Return to home` and waits for `/` and the `Takuya Matsuyama` h2.
+- **Return home.** It clicks `Return to home` and waits for `/` and the `Chris Chien` h2.
 
 ## Gotchas
 

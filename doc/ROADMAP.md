@@ -14,7 +14,7 @@ Each task uses its own branch and pull request. Do not start a task before the p
 | Task | Deliverable                               | Status      |
 | ---- | ----------------------------------------- | ----------- |
 | 006  | Establish branding documentation          | In review   |
-| 007  | Personalise homepage content              | Not started |
+| 007  | Personalise homepage content              | In review   |
 | 008  | Implement helmet logo and favicon         | Not started |
 | 009  | Rename navigation to Builds and Notes     | Not started |
 | 010  | Remove remaining Craftzdog sample content | Not started |
@@ -56,13 +56,13 @@ Make the approved V4 branding brief and this roadmap the references for developm
 
 Replace the homepage content with the approved V4 copy, keeping the current theme and mascot.
 
-- [ ] Section order follows brief §3: navigation, mascot, greeting, name and subtitle, tagline, Work, My builds link, A little about me, Bio (only once confirmed), Interests, social links, footer.
-- [ ] Copy matches brief §4 exactly.
-- [ ] No profile photograph. LinkedIn and Bio are left out until they are supplied and verified.
-- [ ] Footer reads "© 2026 Chris Chien. Always a work in progress." and keeps a visible credit link to https://www.craftz.dog/.
-- [ ] Industry and role are mentioned, but not the employer (brief §9).
+- [x] Section order follows brief §3: navigation, mascot, greeting, name and subtitle, tagline, Work, My builds link, A little about me, Bio (only once confirmed), Interests, social links, footer.
+- [x] Copy matches brief §4 exactly.
+- [x] No profile photograph. LinkedIn and Bio are left out until they are supplied and verified.
+- [x] Footer reads "© 2026 Chris Chien. Always a work in progress." and keeps a visible credit link to https://www.craftz.dog/.
+- [x] Industry and role are mentioned, but not the employer (brief §9).
 
-**Status:** Not started
+**Status:** In review
 
 ### 008 — Implement helmet logo and favicon
 
