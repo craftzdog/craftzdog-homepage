@@ -5,6 +5,7 @@ Personal portfolio for chrischien.dev, forked from craftzdog/craftzdog-homepage.
 ## Project documents
 
 - `CLAUDE.md`: development rules and procedures.
+- `doc/BRAND.md`: logo and favicon assets, palette, sizes and usage rules.
 - `doc/BRAND_BRIEF.md`: branding, content and design requirements. Its original approved version is `doc/Chris_Chien_Branding_Brief_V4.pdf`; do not edit either one.
 - `doc/ROADMAP.md`: development priorities and progress tracking. Work on one roadmap task at a time, within its listed scope, and update its status in the same change.
 

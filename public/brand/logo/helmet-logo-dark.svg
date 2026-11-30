@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-label="Construction coder mascot">
+  <g stroke="#1C293F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#FFFFFF" d="M26 76 C23 91 25 104 35 115 C45 126 58 131 72 131 C87 131 101 126 111 115 C121 104 123 90 118 76 Z"/>
+    <path fill="#FFFFFF" d="M21 65 C21 42 43 23 72 23 C101 23 123 42 123 65 L129 65 C135 65 138 68 138 75 C138 81 135 84 129 84 C109 81 91 79 72 79 C53 79 35 81 15 84 C9 84 7 81 7 75 C7 69 11 65 17 65 Z"/>
+    <path fill="none" stroke="#B4BBC6" stroke-width="6.5" d="M72 24 V47"/>
+    <path fill="none" d="M51 90 L39 98 L51 105 M92 90 L104 98 L92 105 M78 87 L66 106"/>
+    <path fill="#FFB5A5" d="M61 113 H83 C81 123 77 128 72 128 C67 128 63 123 61 113 Z"/>
+  </g>
+  <g fill="#FFC3B5"><ellipse cx="34" cy="111" rx="6.5" ry="4"/><ellipse cx="110" cy="111" rx="6.5" ry="4"/></g>
+</svg>

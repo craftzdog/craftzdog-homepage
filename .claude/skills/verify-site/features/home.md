@@ -15,7 +15,7 @@ The home page introduces Chris Chien with the construction mascot image, a greet
 ## How to get to it (user POV)
 
 - Open `/`.
-- Click the logo in the navbar from any page.
+- Click the `Chris Chien` logo in the navbar from any page.
 - Choose `About` in the mobile menu.
 
 ## Driving it with verify.mjs
@@ -35,7 +35,7 @@ Preconditions:
 ## Gotchas
 
 - The hero and footer live in `components/layouts/main.js`, so they show on every page, not only Home.
-- The navbar logo text and the tab titles (`<Page> - Takuya Matsuyama`) are inherited and are replaced in tasks 008 and 015. The removed-content check reads only the page `article` for that reason.
+- The tab titles (`<Page> - Takuya Matsuyama`) are inherited and are replaced in task 015. The removed-content check reads only the page `article` for that reason.
 - The craftz.dog credit `href` contains `craftz`, but the no-dog-model check only matches requests, and the link is never followed.
 - `components/mascot-scene.js` is the 3D scene kept for a future mascot. It is not mounted, so no journey checks it.
-- The logo and the `About` entry are not driven yet. Add them to the journey before claiming them.
+- The `brand` journey checks how the logo looks. Clicking the logo and the `About` entry are not driven yet; add them to a journey before claiming them.

@@ -34,3 +34,4 @@ Each feature file starts with an H1 title and one paragraph describing the visit
 - [Theme toggle](./theme-toggle.md): dark/light switch and persistence.
 - [Posts](./posts.md): post grid with external links.
 - [Not found](./not-found.md): 404 page and return home.
+- [Brand assets](./brand.md): navbar logo variants, favicon and Apple touch icon.

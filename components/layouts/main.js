@@ -12,8 +12,20 @@ const Main = ({ children, router }) => {
         <meta name="description" content="Takuya's homepage" />
         <meta name="author" content="Takuya Matsuyama" />
         <meta name="author" content="craftzdog" />
-        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link
+          rel="icon"
+          href="/brand/favicon/favicon-helmet-light.svg"
+          type="image/svg+xml"
+          media="(prefers-color-scheme: light)"
+        />
+        <link
+          rel="icon"
+          href="/brand/favicon/favicon-helmet-dark.svg"
+          type="image/svg+xml"
+          media="(prefers-color-scheme: dark)"
+        />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="twitter:title" content="Takuya Matsuyama" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@craftzdog" />

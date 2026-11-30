@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { Text, useColorModeValue } from '@chakra-ui/react'
-import FootprintIcon from './icons/footprint'
+import Image from 'next/image'
+import { Box, Text, useColorModeValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 
 const LogoBox = styled.span`
@@ -12,33 +12,58 @@ const LogoBox = styled.span`
   line-height: 20px;
   padding: 10px;
 
-  > svg {
+  .logo-mark {
     transition: 200ms ease;
   }
 
-  &:hover > svg {
+  &:hover .logo-mark {
     transform: rotate(20deg);
   }
 `
 
+// Both variants are rendered and CSS shows the one for the current colour
+// mode, so the right mark is in the server HTML with no hydration swap.
+// The box keeps the old 20px icon's height so the navbar baseline does not
+// move; the 28px mark overflows it evenly and stays centred.
+const LogoMark = ({ src, ...props }) => (
+  <Box className="logo-mark" h="20px" lineHeight={0} flexShrink={0} {...props}>
+    <Image
+      src={src}
+      alt=""
+      width={28}
+      height={28}
+      style={{ marginTop: '-4px' }}
+      unoptimized
+      priority
+    />
+  </Box>
+)
+
 const Logo = () => {
   return (
-    (<Link href="/" scroll={false}>
-
+    <Link href="/" scroll={false}>
       <LogoBox>
-        <FootprintIcon />
+        <LogoMark
+          src="/brand/logo/helmet-logo.svg"
+          display="block"
+          _dark={{ display: 'none' }}
+        />
+        <LogoMark
+          src="/brand/logo/helmet-logo-dark.svg"
+          display="none"
+          _dark={{ display: 'block' }}
+        />
         <Text
           color={useColorModeValue('gray.800', 'whiteAlpha.900')}
           fontFamily='M PLUS Rounded 1c", sans-serif'
           fontWeight="bold"
           ml={3}
         >
-          Takuya Matsuyama
+          Chris Chien
         </Text>
       </LogoBox>
-
-    </Link>)
-  );
+    </Link>
+  )
 }
 
 export default Logo

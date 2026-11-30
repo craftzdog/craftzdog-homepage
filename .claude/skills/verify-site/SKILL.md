@@ -49,6 +49,7 @@ Seeded journeys (one per feature file in [features/](features/README.md)):
 | `mobile-menu`      | Hamburger menu (390x844) lists the right items, reaches Works and Posts          |
 | `not-found`        | Unknown route returns 404 page and "Return to home" works                        |
 | `removed-routes`   | Former `/wallpapers` routes return 404; no page loads Payhip                     |
+| `brand`            | Navbar logo per theme and width, favicon and Apple icon links, assets resolve    |
 
 To prove a new change, write a journey next to the others. A journey is `export default async function ({ page, base, step, shot, aria, assert, note })`, plus optional `export const options = { viewport, isMobile, colorScheme }`:
 

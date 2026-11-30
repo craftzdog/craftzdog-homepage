@@ -3,6 +3,7 @@
 This file tracks development priorities and progress for chrischien.dev.
 
 - Branding, content and design requirements: [`BRAND_BRIEF.md`](BRAND_BRIEF.md) (original approved version: `Chris_Chien_Branding_Brief_V4.pdf`).
+- Logo and favicon assets and usage rules: [`BRAND.md`](BRAND.md).
 - Development rules and procedures: [`../CLAUDE.md`](../CLAUDE.md).
 
 **Status key:** Not started / In progress / In review / Done
@@ -15,7 +16,7 @@ Each task uses its own branch and pull request. Do not start a task before the p
 | ---- | ----------------------------------------- | ----------- |
 | 006  | Establish branding documentation          | In review   |
 | 007  | Personalise homepage content              | In review   |
-| 008  | Implement helmet logo and favicon         | Not started |
+| 008  | Implement helmet logo and favicon         | In review   |
 | 009  | Rename navigation to Builds and Notes     | Not started |
 | 010  | Remove remaining Craftzdog sample content | Not started |
 | 011  | Builds page and reusable project template | Not started |
@@ -68,12 +69,13 @@ Replace the homepage content with the approved V4 copy, keeping the current them
 
 Replace the inherited logo and favicon with the approved construction helmet and code brackets mark.
 
-- [ ] Minimalist, monochromatic SVG that is recognisable at small sizes (brief §5).
-- [ ] Works in both light and dark modes.
-- [ ] Replaces the navbar logo and the favicon set.
-- [ ] Artwork approved by the site owner before merging.
+- [x] Minimalist SVG that is recognisable at small sizes (brief §5). The full mascot has blush accents, so it is not strictly monochromatic; the owner approved it as supplied, and the helmet favicon is monochromatic.
+- [x] Works in both light and dark modes.
+- [x] Replaces the navbar logo and the favicon set, including the ICO fallback and Apple touch icon.
+- [x] Artwork approved by the site owner before merging (supplied as approved assets).
+- [x] Asset rules documented in `BRAND.md`.
 
-**Status:** Not started
+**Status:** In review
 
 ### 009 — Rename navigation to Builds and Notes
 
