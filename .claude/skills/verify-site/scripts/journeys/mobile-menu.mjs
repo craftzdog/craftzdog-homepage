@@ -3,9 +3,7 @@ export const options = { viewport: { width: 390, height: 844 }, isMobile: true }
 export default async function ({ page, base, step, shot, aria, assert, note }) {
   await step('open home on phone viewport', async () => {
     await page.goto(base + '/')
-    await page
-      .getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })
-      .waitFor()
+    await page.getByRole('heading', { level: 2, name: 'Chris Chien' }).waitFor()
   })
   await step('open hamburger menu', async () => {
     await page.getByRole('button', { name: 'Options' }).click()

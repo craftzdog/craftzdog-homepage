@@ -2,9 +2,7 @@
 export default async function ({ page, base, step, shot, aria, assert }) {
   await step('open home', async () => {
     await page.goto(base + '/')
-    await page
-      .getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })
-      .waitFor()
+    await page.getByRole('heading', { level: 2, name: 'Chris Chien' }).waitFor()
   })
   await step('click Works in navbar', async () => {
     await page

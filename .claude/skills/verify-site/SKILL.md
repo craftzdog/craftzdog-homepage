@@ -23,7 +23,7 @@ Everything the harness creates lives in `.verify/` (gitignored): `.verify/run/` 
 `node .claude/skills/verify-site/scripts/verify.mjs launch`
 
 - Starts `next dev -H 127.0.0.1 -p 3123` (override with `VERIFY_PORT=<port>` on every command), detached, logging to `.verify/run/next.log`, and records its PID in `.verify/run/state.json`.
-- Ready when it prints `READY http://127.0.0.1:3123`. That means `/` was compiled and its HTML contains `Takuya Matsuyama`, not just that the port answers. The first compile takes 10-60 s.
+- Ready when it prints `READY http://127.0.0.1:3123`. That means `/` was compiled and its HTML contains `Chris Chien`, not just that the port answers. The first compile takes 10-60 s.
 - It refuses to start if this harness already has a live instance, or if the port is serving something else. Do not reuse a dev server the user started (`yarn dev` on :3000); it is not ours.
 - One instance per checkout: two `next dev` processes share the `.next/` folder and corrupt each other. Run parallel verifications in separate worktrees with distinct `VERIFY_PORT`s.
 - No database, env vars, auth or seed data are needed.
@@ -55,7 +55,7 @@ To prove a new change, write a journey next to the others. A journey is `export 
 - `step(label, fn)` wraps one user action and records URL and title after it.
 - `shot(label)` saves a screenshot; `aria(label, locator?)` saves an ARIA snapshot (YAML).
 - `note(key, value)` attaches an observed value to the current step; `assert(cond, msg)` fails the journey.
-- `page` is a Playwright page. Use stable handles: `getByRole('heading', { level: 2, name: 'Takuya Matsuyama' })`, `getByRole('button', { name: 'Toggle theme' })`, `getByRole('button', { name: 'Options' })` (mobile menu), `getByRole('navigation').getByRole('link', { name: 'Works', exact: true })`, `getByRole('img', { name: 'Construction builder mascot holding a laptop' })`. Wait on `document.title` (`<Title> - Takuya Matsuyama`) after client navigation; it updates after the URL does.
+- `page` is a Playwright page. Use stable handles: `getByRole('heading', { level: 2, name: 'Chris Chien' })`, `getByRole('button', { name: 'Toggle theme' })`, `getByRole('button', { name: 'Options' })` (mobile menu), `getByRole('navigation').getByRole('link', { name: 'Works', exact: true })`, `getByRole('img', { name: 'Construction builder mascot holding a laptop' })`. Wait on `document.title` (`<Title> - Takuya Matsuyama`) after client navigation; it updates after the URL does.
 
 ## Evidence
 
