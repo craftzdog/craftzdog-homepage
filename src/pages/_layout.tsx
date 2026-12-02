@@ -13,7 +13,8 @@ export default async function RootLayout({ children }: RootLayoutProps) {
 
   return (
     <div className="font-['Nunito'] text-stone-100">
-      <link rel="icon" type="image/png" href={data.icon} />
+      <link rel="icon" href="/favicon.ico" sizes="32x32" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link
@@ -33,7 +34,6 @@ export default async function RootLayout({ children }: RootLayoutProps) {
 
 const getData = async () => {
   const data = {
-    icon: "/images/favicon.png",
     copyrightYear: new Date().getFullYear(),
   };
 
