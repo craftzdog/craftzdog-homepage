@@ -14,10 +14,11 @@ const FIRE_LIGHT_GAIN = 1.6;
 const LANTERN_LIGHT_GAIN = 0.6;
 const PAINTING_SELF_GLOW = 0.15;
 const SMOKE_BRIGHTNESS = 0.35;
-const EMBER_AND_LANTERN_GLOW = 4;
+const EMBER_GLOW = 4;
+const LANTERN_GLASS_GLOW = 1.6;
 const SPARK_GLOW = 6;
 const GLARE_COLOR = "#ffc670";
-const GLARE_OPACITY = 0.28;
+const GLARE_OPACITY = 0.23;
 
 /** Brightness multipliers that animate every frame, shared by all diorama materials. */
 export type FlickerUniforms = {
@@ -60,14 +61,14 @@ export function createPaintingMaterial(flicker: FlickerUniforms): Material {
 /** Glowing embers in the fire pit. */
 export function createEmberMaterial(): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
-  material.colorNode = vertexColor(0).rgb.mul(EMBER_AND_LANTERN_GLOW);
+  material.colorNode = vertexColor(0).rgb.mul(EMBER_GLOW);
   return material;
 }
 
 /** The lantern's glass, which brightens and dims with the lantern light. */
 export function createLanternGlassMaterial(flicker: FlickerUniforms): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
-  material.colorNode = vertexColor(0).rgb.mul(EMBER_AND_LANTERN_GLOW).mul(flicker.lantern);
+  material.colorNode = vertexColor(0).rgb.mul(LANTERN_GLASS_GLOW).mul(flicker.lantern);
   return material;
 }
 
