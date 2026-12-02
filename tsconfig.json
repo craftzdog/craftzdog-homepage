@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
+    "noUnusedLocals": true,
     "target": "esnext",
     "noEmit": true,
     "isolatedModules": true,
