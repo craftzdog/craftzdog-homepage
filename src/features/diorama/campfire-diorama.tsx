@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import type { Object3D } from "three/webgpu";
 import { CameraRig } from "./camera-rig";
 import { CampfireFlame } from "./campfire-flame";
+import { DRACO_DECODER_PATHS, MODEL_URL } from "./diorama-assets";
 import { findLinkForNodeName, type DioramaLink } from "./diorama-links";
 import { dioramaUiStore } from "./diorama-ui-store";
 import { updateDriftingParticle } from "./drifting-particles";
@@ -19,13 +20,11 @@ import { smokeOpacity, sparkOpacity } from "./particle-cycle";
 import { prepareCampfireScene, type CampfireScene } from "./prepare-campfire-scene";
 import { clickPointerType, resolveSelectIntent } from "./select-intent";
 
-const MODEL_URL = "/models/campfire.glb";
-const DRACO_DECODER_PATH = "/draco/";
 const HIGHLIGHT_FADE_PER_SECOND = 10;
 
 const useDracoDecoder = (loader: GLTFLoader) => {
   const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath(DRACO_DECODER_PATH);
+  dracoLoader.setDecoderPath(DRACO_DECODER_PATHS);
   loader.setDRACOLoader(dracoLoader);
 };
 

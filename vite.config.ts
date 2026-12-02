@@ -8,13 +8,11 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
   },
-  fmt: {
-    ignorePatterns: ["public/draco/**"],
-  },
+  fmt: {},
   lint: {
     extends: [nkzw],
     env: nkzw.env ?? {},
-    ignorePatterns: ["dist/**", "public/draco/**", "src/pages.gen.ts"],
+    ignorePatterns: ["dist/**", "src/pages.gen.ts"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     overrides: [

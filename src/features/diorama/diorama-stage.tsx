@@ -3,6 +3,7 @@
 import { lazy, Suspense, useCallback, useState, useSyncExternalStore } from "react";
 import { useRouter } from "waku";
 import { rememberPanelOrigin, type ScreenPoint } from "../panel/panel-origin";
+import { SCENE_ASSET_URLS } from "./diorama-assets";
 import type { DioramaLink } from "./diorama-links";
 import { dioramaUiStore, useDioramaUiState } from "./diorama-ui-store";
 import { ObjectLabels } from "./object-labels";
@@ -31,7 +32,8 @@ const markSceneFailed = () => dioramaUiStore.setSceneStatus("failed");
 /**
  * The stage layer: the diorama filling the viewport behind everything else.
  * Mount it once in the root layout so it never reloads when the route changes.
- * Shows the night sky colour until the model is ready, then fades the scene in;
+ * Starts fetching the model and its decoder with the page, shows the night sky colour
+ * until the model is ready, then fades the scene in;
  * if the scene cannot be rendered, it shows a still image instead.
  */
 export function DioramaStage() {
@@ -66,7 +68,7 @@ export function DioramaStage() {
         <img src={DIORAMA_STILL_URL} alt="" className="h-full w-full object-contain" />
       ) : (
         <div
-          className={`h-full w-full transition-opacity duration-1000 motion-reduce:transition-none ${sceneStatus === "ready" ? "opacity-100" : "opacity-0"}`}
+          className={`h-full w-full transition-opacity duration-400 ease-out motion-reduce:transition-none ${sceneStatus === "ready" ? "opacity-100" : "opacity-0"}`}
         >
           {isClient && (
             <SceneErrorBoundary onError={markSceneFailed}>
@@ -78,6 +80,9 @@ export function DioramaStage() {
         </div>
       )}
       <ObjectLabels labels={labels} />
+      {SCENE_ASSET_URLS.map((url) => (
+        <link key={url} rel="preload" href={url} as="fetch" crossOrigin="anonymous" />
+      ))}
     </div>
   );
 }
