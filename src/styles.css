@@ -2,6 +2,8 @@
 
 @theme {
   --color-night-sky: #263361;
+  --color-campfire: #f6c56b;
+  --font-pixel: "DotGothic16", ui-monospace, monospace;
 }
 
 @layer base {
@@ -14,5 +16,125 @@
 
   html {
     background-color: var(--color-night-sky);
+  }
+}
+
+@layer components {
+  .terminal-panel {
+    --pixel: 4px;
+    transform-origin: var(--panel-origin-x, 50%) var(--panel-origin-y, 50%);
+    overscroll-behavior: contain;
+
+    &[open] {
+      animation: pixel-pop-in 0.24s steps(1, start);
+    }
+
+    &::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgb(0 0 0 / 0.45);
+      animation: pixel-fade-in 0.2s steps(3, start);
+    }
+
+    &[data-closing] {
+      animation: pixel-pop-out 0.16s steps(1, start) forwards;
+
+      &::backdrop {
+        animation: pixel-fade-out 0.16s steps(2, start) forwards;
+      }
+    }
+
+    .pixel-box {
+      border: calc(3 * var(--pixel)) solid transparent;
+      border-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'><rect x='2' y='0' width='1' height='1' fill='%230b0f22'/><rect x='3' y='0' width='1' height='1' fill='%230b0f22'/><rect x='4' y='0' width='1' height='1' fill='%230b0f22'/><rect x='5' y='0' width='1' height='1' fill='%230b0f22'/><rect x='6' y='0' width='1' height='1' fill='%230b0f22'/><rect x='1' y='1' width='1' height='1' fill='%230b0f22'/><rect x='2' y='1' width='1' height='1' fill='%23f6c56b'/><rect x='3' y='1' width='1' height='1' fill='%23f6c56b'/><rect x='4' y='1' width='1' height='1' fill='%23f6c56b'/><rect x='5' y='1' width='1' height='1' fill='%23f6c56b'/><rect x='6' y='1' width='1' height='1' fill='%23f6c56b'/><rect x='7' y='1' width='1' height='1' fill='%230b0f22'/><rect x='0' y='2' width='1' height='1' fill='%230b0f22'/><rect x='1' y='2' width='1' height='1' fill='%23f6c56b'/><rect x='2' y='2' width='1' height='1' fill='%23263361'/><rect x='3' y='2' width='1' height='1' fill='%23263361'/><rect x='4' y='2' width='1' height='1' fill='%23263361'/><rect x='5' y='2' width='1' height='1' fill='%23263361'/><rect x='6' y='2' width='1' height='1' fill='%23263361'/><rect x='7' y='2' width='1' height='1' fill='%23f6c56b'/><rect x='8' y='2' width='1' height='1' fill='%230b0f22'/><rect x='0' y='3' width='1' height='1' fill='%230b0f22'/><rect x='1' y='3' width='1' height='1' fill='%23f6c56b'/><rect x='2' y='3' width='1' height='1' fill='%23263361'/><rect x='6' y='3' width='1' height='1' fill='%23263361'/><rect x='7' y='3' width='1' height='1' fill='%23f6c56b'/><rect x='8' y='3' width='1' height='1' fill='%230b0f22'/><rect x='0' y='4' width='1' height='1' fill='%230b0f22'/><rect x='1' y='4' width='1' height='1' fill='%23f6c56b'/><rect x='2' y='4' width='1' height='1' fill='%23263361'/><rect x='6' y='4' width='1' height='1' fill='%23263361'/><rect x='7' y='4' width='1' height='1' fill='%23f6c56b'/><rect x='8' y='4' width='1' height='1' fill='%230b0f22'/><rect x='0' y='5' width='1' height='1' fill='%230b0f22'/><rect x='1' y='5' width='1' height='1' fill='%23f6c56b'/><rect x='2' y='5' width='1' height='1' fill='%23263361'/><rect x='6' y='5' width='1' height='1' fill='%23263361'/><rect x='7' y='5' width='1' height='1' fill='%23f6c56b'/><rect x='8' y='5' width='1' height='1' fill='%230b0f22'/><rect x='0' y='6' width='1' height='1' fill='%230b0f22'/><rect x='1' y='6' width='1' height='1' fill='%23f6c56b'/><rect x='2' y='6' width='1' height='1' fill='%23263361'/><rect x='3' y='6' width='1' height='1' fill='%23263361'/><rect x='4' y='6' width='1' height='1' fill='%23263361'/><rect x='5' y='6' width='1' height='1' fill='%23263361'/><rect x='6' y='6' width='1' height='1' fill='%23263361'/><rect x='7' y='6' width='1' height='1' fill='%23f6c56b'/><rect x='8' y='6' width='1' height='1' fill='%230b0f22'/><rect x='1' y='7' width='1' height='1' fill='%230b0f22'/><rect x='2' y='7' width='1' height='1' fill='%23f6c56b'/><rect x='3' y='7' width='1' height='1' fill='%23f6c56b'/><rect x='4' y='7' width='1' height='1' fill='%23f6c56b'/><rect x='5' y='7' width='1' height='1' fill='%23f6c56b'/><rect x='6' y='7' width='1' height='1' fill='%23f6c56b'/><rect x='7' y='7' width='1' height='1' fill='%230b0f22'/><rect x='2' y='8' width='1' height='1' fill='%230b0f22'/><rect x='3' y='8' width='1' height='1' fill='%230b0f22'/><rect x='4' y='8' width='1' height='1' fill='%230b0f22'/><rect x='5' y='8' width='1' height='1' fill='%230b0f22'/><rect x='6' y='8' width='1' height='1' fill='%230b0f22'/></svg>")
+        3 / calc(3 * var(--pixel)) stretch;
+      background: color-mix(in oklab, var(--color-night-sky) 55%, rgb(0 0 0 / 0.6)) padding-box;
+      backdrop-filter: blur(12px);
+
+      @media (width >= 40rem) {
+        filter: drop-shadow(calc(3 * var(--pixel)) calc(3 * var(--pixel)) 0 rgb(0 0 0 / 0.5));
+      }
+    }
+
+    .more-below-marker {
+      padding: var(--pixel) calc(2 * var(--pixel));
+      background: var(--color-night-sky);
+    }
+
+    .pixel-blink {
+      animation: pixel-blink 1s steps(1, end) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &[open] {
+        animation: pixel-fade-in 0.2s ease-out;
+      }
+
+      &[data-closing] {
+        animation: pixel-fade-out 0.15s ease-in forwards;
+      }
+
+      .pixel-blink {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes pixel-pop-in {
+  0% {
+    scale: 0.1;
+  }
+  20% {
+    scale: 0.3;
+  }
+  40% {
+    scale: 0.6;
+  }
+  60% {
+    scale: 0.9;
+  }
+  80% {
+    scale: 1.05;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes pixel-pop-out {
+  0% {
+    scale: 1;
+  }
+  25% {
+    scale: 0.7;
+  }
+  50% {
+    scale: 0.4;
+  }
+  75% {
+    scale: 0.15;
+  }
+  100% {
+    scale: 0.05;
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-blink {
+  50% {
+    opacity: 0;
   }
 }

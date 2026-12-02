@@ -8,19 +8,31 @@ export type DioramaUiState = {
   sceneStatus: SceneStatus;
   /** The link whose object is highlighted, from hover, a first tap, or a focused text link */
   highlightedId: string | null;
+  /** Whether the panel is open, on every route but the home page */
+  isPanelOpen: boolean;
+  /** The link whose page is open in the panel, or `null` for a page with no object */
+  panelPageId: string | null;
 };
 
 const INITIAL_STATE: DioramaUiState = {
   sceneStatus: "loading",
   highlightedId: null,
+  isPanelOpen: false,
+  panelPageId: null,
 };
+
+const isSameState = (a: DioramaUiState, b: DioramaUiState) =>
+  a.sceneStatus === b.sceneStatus &&
+  a.highlightedId === b.highlightedId &&
+  a.isPanelOpen === b.isPanelOpen &&
+  a.panelPageId === b.panelPageId;
 
 const createDioramaUiStore = () => {
   let state = INITIAL_STATE;
   const listeners = new Set<() => void>();
 
   const update = (next: DioramaUiState) => {
-    if (next.sceneStatus === state.sceneStatus && next.highlightedId === state.highlightedId) {
+    if (isSameState(next, state)) {
       return;
     }
     state = next;
@@ -44,6 +56,9 @@ const createDioramaUiStore = () => {
         update({ ...state, highlightedId: null });
       }
     },
+    openPanel: (pageId: string | null) =>
+      update({ ...state, isPanelOpen: true, panelPageId: pageId }),
+    closePanel: () => update({ ...state, isPanelOpen: false, panelPageId: null }),
     setSceneStatus: (sceneStatus: SceneStatus) => update({ ...state, sceneStatus }),
     reset: () => update(INITIAL_STATE),
   };

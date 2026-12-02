@@ -1,29 +1,16 @@
-import { Link } from "waku";
+import { PagePlaceholder } from "../components/page-placeholder";
 
 export default async function AboutPage() {
-  const data = await getData();
-
   return (
-    <div>
-      <title>{data.title}</title>
-      <h1 className="text-4xl font-bold tracking-tight">{data.headline}</h1>
-      <p>{data.body}</p>
-      <Link to="/" className="mt-4 inline-block underline">
-        Return home
-      </Link>
-    </div>
+    <>
+      <title>About me - Takuya Matsuyama</title>
+      <PagePlaceholder
+        heading="About me"
+        summary="Intro, bio, what I love, links to me on the web, and the newsletter. Coming soon."
+      />
+    </>
   );
 }
-
-const getData = async () => {
-  const data = {
-    title: "About",
-    headline: "About Waku",
-    body: "The minimal React framework",
-  };
-
-  return data;
-};
 
 export const getConfig = async () => {
   return {

@@ -26,16 +26,23 @@ const welcomeContent = (isTouch: boolean): WallContent => ({
 
 type WallContentInput = {
   highlightedId: string | null;
+  /** The link whose page is open in the panel */
+  panelPageId: string | null;
   /** Whether the visitor uses a touch screen with no hover */
   isTouch: boolean;
 };
 
 /**
- * The walls preview the highlighted object's page, and welcome the visitor with how to
- * explore when nothing is highlighted.
+ * The walls preview the highlighted object's page, or else the page open in the panel, and
+ * welcome the visitor with how to explore when there is neither.
  */
-export function wallContentFor({ highlightedId, isTouch }: WallContentInput): WallContent {
-  const link = highlightedId ? findLinkById(highlightedId) : undefined;
+export function wallContentFor({
+  highlightedId,
+  panelPageId,
+  isTouch,
+}: WallContentInput): WallContent {
+  const previewedId = highlightedId ?? panelPageId;
+  const link = previewedId ? findLinkById(previewedId) : undefined;
   if (!link) {
     return welcomeContent(isTouch);
   }

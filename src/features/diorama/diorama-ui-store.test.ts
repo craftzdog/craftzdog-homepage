@@ -10,6 +10,8 @@ describe("dioramaUiStore", () => {
     expect(dioramaUiStore.getSnapshot()).toEqual({
       sceneStatus: "loading",
       highlightedId: null,
+      isPanelOpen: false,
+      panelPageId: null,
     });
   });
 
@@ -36,6 +38,18 @@ describe("dioramaUiStore", () => {
   it("records whether the scene rendered", () => {
     dioramaUiStore.setSceneStatus("failed");
     expect(dioramaUiStore.getSnapshot().sceneStatus).toBe("failed");
+  });
+
+  it("opens the panel on a page and closes it again", () => {
+    dioramaUiStore.openPanel("works");
+    expect(dioramaUiStore.getSnapshot()).toMatchObject({ isPanelOpen: true, panelPageId: "works" });
+    dioramaUiStore.closePanel();
+    expect(dioramaUiStore.getSnapshot()).toMatchObject({ isPanelOpen: false, panelPageId: null });
+  });
+
+  it("opens the panel on a page with no object, such as not found", () => {
+    dioramaUiStore.openPanel(null);
+    expect(dioramaUiStore.getSnapshot()).toMatchObject({ isPanelOpen: true, panelPageId: null });
   });
 
   it("notifies subscribers only when the state changes", () => {

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "../components/footer";
 import { Header } from "../components/header";
 import { DioramaStage } from "../features/diorama/diorama-stage";
+import { PagePanel } from "../features/panel/page-panel";
 
 type RootLayoutProps = { children: ReactNode };
 
@@ -23,7 +24,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       />
       <DioramaStage />
       <Header />
-      <main>{children}</main>
+      <main>
+        <PagePanel>{children}</PagePanel>
+      </main>
       <Footer copyrightYear={data.copyrightYear} />
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { lazy, Suspense, useCallback, useState, useSyncExternalStore } from "react";
 import { useRouter } from "waku";
+import { rememberPanelOrigin, type ScreenPoint } from "../panel/panel-origin";
 import type { DioramaLink } from "./diorama-links";
 import { dioramaUiStore, useDioramaUiState } from "./diorama-ui-store";
 import { ObjectLabels } from "./object-labels";
@@ -18,6 +19,11 @@ export const DIORAMA_STILL_URL = "/images/diorama-still.jpg";
 const subscribeToNothing = () => () => {};
 const isInBrowser = () => true;
 const isOnServer = () => false;
+
+const centerOf = (element: HTMLElement): ScreenPoint => {
+  const bounds = element.getBoundingClientRect();
+  return { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+};
 
 const markSceneReady = () => dioramaUiStore.setSceneStatus("ready");
 const markSceneFailed = () => dioramaUiStore.setSceneStatus("failed");
@@ -41,9 +47,13 @@ export function DioramaStage() {
         window.open(link.href, "_blank", "noopener,noreferrer");
         return;
       }
+      const label = labels.get(link.id);
+      if (label) {
+        rememberPanelOrigin(link.href, centerOf(label));
+      }
       void router.push(toRouteHref(link.href));
     },
-    [router],
+    [router, labels],
   );
 
   return (

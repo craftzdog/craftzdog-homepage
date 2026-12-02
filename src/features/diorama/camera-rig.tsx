@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Quaternion, Vector3, type OrthographicCamera } from "three/webgpu";
 import { fitOrthographicFrustum, orbitAngles, type OrbitAngles } from "./camera-fit";
+import { dioramaUiStore } from "./diorama-ui-store";
 import { approach } from "./easing";
 import { viewExtentOf } from "./view-extent";
 import { useAmbientMotion } from "./use-ambient-motion";
@@ -113,7 +114,7 @@ const usePointerPosition = () => {
 /**
  * Points the orthographic camera the way the model's camera looks, centred on the framing
  * points and keeping all of them in view at any screen size, and turns it a few degrees
- * as the pointer moves.
+ * as the pointer moves, except while the panel is open.
  */
 export function CameraRig({ position, quaternion, focus, framingPoints }: CameraRigProps) {
   const camera = useThree((state) => state.camera) as OrthographicCamera;
@@ -131,7 +132,10 @@ export function CameraRig({ position, quaternion, focus, framingPoints }: Camera
   }, [camera, viewport, orbit]);
 
   useFrame((_, deltaSeconds) => {
-    const targetAngles = ambientMotion ? orbitAngles(pointer.current, ORBIT_MAX_DEGREES) : CENTERED;
+    const followsPointer = ambientMotion && !dioramaUiStore.getSnapshot().isPanelOpen;
+    const targetAngles = followsPointer
+      ? orbitAngles(pointer.current, ORBIT_MAX_DEGREES)
+      : CENTERED;
     currentAngles.current = easeAngles(currentAngles.current, targetAngles, deltaSeconds);
     placeCameraOnOrbit(camera, orbit, currentAngles.current);
   });
