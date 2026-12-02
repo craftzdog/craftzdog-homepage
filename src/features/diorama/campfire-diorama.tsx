@@ -17,7 +17,7 @@ import { HologramWalls } from "./walls/hologram-walls";
 import { createFlickerUniforms, type FlickerUniforms } from "./materials";
 import { smokeOpacity, sparkOpacity } from "./particle-cycle";
 import { prepareCampfireScene, type CampfireScene } from "./prepare-campfire-scene";
-import { resolveSelectIntent } from "./select-intent";
+import { clickPointerType, resolveSelectIntent } from "./select-intent";
 
 const MODEL_URL = "/models/campfire.glb";
 const DRACO_DECODER_PATH = "/draco/";
@@ -75,15 +75,23 @@ const handlePointerOut = (event: ThreeEvent<PointerEvent>) => {
   }
 };
 
+type PointerDownRecord = { pointerType: string | null };
+
+const createPointerDownHandler =
+  (lastPointerDown: PointerDownRecord) => (event: ThreeEvent<PointerEvent>) => {
+    lastPointerDown.pointerType = event.nativeEvent.pointerType;
+  };
+
 const createClickHandler =
-  (onOpen: (link: DioramaLink) => void) => (event: ThreeEvent<MouseEvent>) => {
+  (onOpen: (link: DioramaLink) => void, lastPointerDown: PointerDownRecord) =>
+  (event: ThreeEvent<MouseEvent>) => {
     const link = linkUnderPointer(event.object);
     if (!link) {
       return;
     }
     event.stopPropagation();
     const intent = resolveSelectIntent({
-      pointerType: isTouch(event) ? "touch" : "mouse",
+      pointerType: clickPointerType(event.nativeEvent, lastPointerDown.pointerType),
       selectedId: link.id,
       highlightedId: dioramaUiStore.getSnapshot().highlightedId,
     });
@@ -111,7 +119,15 @@ export function CampfireDiorama({ onReady, onOpen, labels }: CampfireDioramaProp
   const gltf = useLoader(GLTFLoader, MODEL_URL, useDracoDecoder);
   const flicker = useMemo(() => createFlickerUniforms(), []);
   const campfire = useMemo(() => prepareCampfireScene(gltf, flicker), [gltf, flicker]);
-  const handleClick = useMemo(() => createClickHandler(onOpen), [onOpen]);
+  const lastPointerDown = useMemo<PointerDownRecord>(() => ({ pointerType: null }), []);
+  const handlePointerDown = useMemo(
+    () => createPointerDownHandler(lastPointerDown),
+    [lastPointerDown],
+  );
+  const handleClick = useMemo(
+    () => createClickHandler(onOpen, lastPointerDown),
+    [onOpen, lastPointerDown],
+  );
 
   useEffect(() => {
     onReady();
@@ -125,6 +141,7 @@ export function CampfireDiorama({ onReady, onOpen, labels }: CampfireDioramaProp
     <>
       <primitive
         object={campfire.root}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerOut={handlePointerOut}
         onClick={handleClick}

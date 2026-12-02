@@ -22,3 +22,16 @@ export function resolveSelectIntent({
   }
   return selectedId === highlightedId ? "open" : "highlight";
 }
+
+/**
+ * The kind of pointer behind a click: the pointer that went down for it. Safari on iOS
+ * reports a tap's `click` with `pointerType` "mouse", so the click's own type is only a
+ * fallback.
+ */
+export function clickPointerType(
+  click: MouseEvent | { pointerType?: string },
+  lastPointerDownType: string | null,
+): string {
+  const ownPointerType = "pointerType" in click ? click.pointerType : undefined;
+  return lastPointerDownType || ownPointerType || "mouse";
+}
