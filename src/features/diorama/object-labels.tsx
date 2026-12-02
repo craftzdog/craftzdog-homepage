@@ -1,5 +1,5 @@
 import { DIORAMA_LINKS } from "./diorama-links";
-import { isLinkLit, useDioramaUiState } from "./diorama-ui-store";
+import { useDioramaUiState } from "./diorama-ui-store";
 
 const registerLabel = (labels: Map<string, HTMLElement>, linkId: string) => {
   return (element: HTMLElement | null) => {
@@ -19,11 +19,10 @@ type ObjectLabelsProps = {
 };
 
 /**
- * One label per clickable object. A label shows while its object is highlighted,
- * or while the "?" button is showing every object.
+ * One label per clickable object, shown while its object is highlighted.
  */
 export function ObjectLabels({ labels }: ObjectLabelsProps) {
-  const uiState = useDioramaUiState();
+  const { highlightedId } = useDioramaUiState();
 
   return DIORAMA_LINKS.map((link) => (
     <div
@@ -33,7 +32,7 @@ export function ObjectLabels({ labels }: ObjectLabelsProps) {
     >
       <span
         data-object-label={link.id}
-        className={`block -translate-x-1/2 -translate-y-[calc(100%+0.5rem)] rounded-full bg-stone-950/80 px-3 py-1 text-sm font-bold whitespace-nowrap text-stone-50 shadow-lg transition-opacity duration-150 ${isLinkLit(link.id, uiState) ? "opacity-100" : "opacity-0"}`}
+        className={`block -translate-x-1/2 -translate-y-[calc(100%+0.5rem)] rounded-full bg-stone-950/80 px-3 py-1 text-sm font-bold whitespace-nowrap text-stone-50 shadow-lg transition-opacity duration-150 ${link.id === highlightedId ? "opacity-100" : "opacity-0"}`}
       >
         {link.label}
       </span>

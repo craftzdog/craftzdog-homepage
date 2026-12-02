@@ -3,9 +3,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Quaternion, Vector3, type OrthographicCamera } from "three/webgpu";
 import { fitOrthographicFrustum, orbitAngles, type OrbitAngles } from "./camera-fit";
 import { approach } from "./easing";
+import { viewExtentOf } from "./view-extent";
 import { useAmbientMotion } from "./use-ambient-motion";
 
-const ISLAND_EXTENT = { halfWidth: 5.75, halfHeight: 4.3125 };
+const FRAMING_MARGIN = 1.06;
 const ORBIT_MAX_DEGREES = 4;
 const ORBIT_EASING_PER_SECOND = 3;
 const WORLD_UP = new Vector3(0, 1, 0);
@@ -14,29 +15,46 @@ const CENTERED: OrbitAngles = { azimuth: 0, elevation: 0 };
 type CameraRigProps = {
   position: Vector3;
   quaternion: Quaternion;
-  /** The point the orbit turns around */
+  /** The point the orbit turns around, before centring on the framed content */
   focus: Vector3;
+  /** Points that must stay on screen at any aspect ratio */
+  framingPoints: ReadonlyArray<Vector3>;
 };
+
+type FrameExtent = { halfWidth: number; halfHeight: number };
 
 type Orbit = {
   pivot: Vector3;
   offset: Vector3;
   right: Vector3;
   baseQuaternion: Quaternion;
+  /** How much of the scene the view must show */
+  extent: FrameExtent;
 };
 
 const turn = new Quaternion();
 const tilt = new Quaternion();
 
-const createOrbit = (position: Vector3, quaternion: Quaternion, focus: Vector3): Orbit => {
+const createOrbit = ({ position, quaternion, focus, framingPoints }: CameraRigProps): Orbit => {
   const forward = new Vector3(0, 0, -1).applyQuaternion(quaternion);
-  const distanceToPivot = focus.clone().sub(position).dot(forward);
-  const pivot = position.clone().addScaledVector(forward, distanceToPivot);
+  const right = new Vector3(1, 0, 0).applyQuaternion(quaternion);
+  const up = new Vector3(0, 1, 0).applyQuaternion(quaternion);
+  const distanceToFocus = focus.clone().sub(position).dot(forward);
+  const focusOnAxis = position.clone().addScaledVector(forward, distanceToFocus);
+  const framed = viewExtentOf(framingPoints, { origin: focusOnAxis, right, up });
+  const pivot = focusOnAxis
+    .clone()
+    .addScaledVector(right, framed.centerRight)
+    .addScaledVector(up, framed.centerUp);
   return {
     pivot,
-    offset: position.clone().sub(pivot),
-    right: new Vector3(1, 0, 0).applyQuaternion(quaternion),
+    offset: position.clone().sub(focusOnAxis),
+    right,
     baseQuaternion: quaternion,
+    extent: {
+      halfWidth: framed.halfWidth * FRAMING_MARGIN,
+      halfHeight: framed.halfHeight * FRAMING_MARGIN,
+    },
   };
 };
 
@@ -51,8 +69,9 @@ const placeCameraOnOrbit = (camera: OrthographicCamera, orbit: Orbit, angles: Or
 const fitCameraToViewport = (
   camera: OrthographicCamera,
   viewport: { width: number; height: number },
+  extent: FrameExtent,
 ) => {
-  const { halfHeight } = fitOrthographicFrustum(viewport.width / viewport.height, ISLAND_EXTENT);
+  const { halfHeight } = fitOrthographicFrustum(viewport.width / viewport.height, extent);
   camera.zoom = viewport.height / (2 * halfHeight);
   camera.updateProjectionMatrix();
 };
@@ -92,23 +111,24 @@ const usePointerPosition = () => {
 };
 
 /**
- * Places the orthographic camera where the model's camera is, keeps the whole island
- * in view at any screen size, and turns it a few degrees as the pointer moves.
+ * Points the orthographic camera the way the model's camera looks, centred on the framing
+ * points and keeping all of them in view at any screen size, and turns it a few degrees
+ * as the pointer moves.
  */
-export function CameraRig({ position, quaternion, focus }: CameraRigProps) {
+export function CameraRig({ position, quaternion, focus, framingPoints }: CameraRigProps) {
   const camera = useThree((state) => state.camera) as OrthographicCamera;
   const viewport = useThree((state) => state.size);
   const ambientMotion = useAmbientMotion();
   const pointer = usePointerPosition();
   const currentAngles = useRef<OrbitAngles>(CENTERED);
   const orbit = useMemo(
-    () => createOrbit(position, quaternion, focus),
-    [position, quaternion, focus],
+    () => createOrbit({ position, quaternion, focus, framingPoints }),
+    [position, quaternion, focus, framingPoints],
   );
 
   useLayoutEffect(() => {
-    fitCameraToViewport(camera, viewport);
-  }, [camera, viewport]);
+    fitCameraToViewport(camera, viewport, orbit.extent);
+  }, [camera, viewport, orbit]);
 
   useFrame((_, deltaSeconds) => {
     const targetAngles = ambientMotion ? orbitAngles(pointer.current, ORBIT_MAX_DEGREES) : CENTERED;

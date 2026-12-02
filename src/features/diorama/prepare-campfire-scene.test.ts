@@ -103,4 +103,13 @@ describe("prepareCampfireScene", () => {
     model.scene.getObjectByName("fire_center")?.removeFromParent();
     expect(() => prepareCampfireScene(model, createFlickerUniforms())).toThrow(/fire_center/);
   });
+
+  it("stands the walls on the island and frames the walls' tops", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    expect(campfire.walls.left.center.x).toBeCloseTo(-0.5);
+    expect(campfire.walls.right.center.z).toBeCloseTo(-0.5);
+    const highest = Math.max(...campfire.framingPoints.map((point) => point.y));
+    expect(highest).toBeCloseTo(-0.5 + 20 * 0.05 + campfire.walls.left.height);
+    expect(campfire.groundGrid.center.y).toBeCloseTo(-0.5);
+  });
 });

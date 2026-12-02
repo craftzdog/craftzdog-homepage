@@ -1,4 +1,3 @@
-import { DioramaGuideButton } from "../features/diorama/diorama-guide-button";
 import { DioramaTextLinks } from "../features/diorama/diorama-text-links";
 
 export default async function HomePage() {
@@ -11,7 +10,6 @@ export default async function HomePage() {
       <meta property="og:image" content={data.socialImage} />
       <meta name="twitter:card" content="summary_large_image" />
       <DioramaTextLinks />
-      <DioramaGuideButton />
     </>
   );
 }

@@ -42,3 +42,14 @@ describe("findLinkForNodeName", () => {
     },
   );
 });
+
+describe("link previews", () => {
+  it.each(DIORAMA_LINKS.map((link) => [link.label, link] as const))(
+    "%s has two to four preview lines and a thumbnail",
+    (_label, link) => {
+      expect(link.preview.lines.length).toBeGreaterThanOrEqual(2);
+      expect(link.preview.lines.length).toBeLessThanOrEqual(4);
+      expect(link.preview.thumbnailUrl).toBe(`/images/thumbnails/${link.id}.png`);
+    },
+  );
+});

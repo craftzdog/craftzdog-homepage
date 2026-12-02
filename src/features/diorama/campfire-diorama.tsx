@@ -6,12 +6,14 @@ import type { Object3D } from "three/webgpu";
 import { CameraRig } from "./camera-rig";
 import { CampfireFlame } from "./campfire-flame";
 import { findLinkForNodeName, type DioramaLink } from "./diorama-links";
-import { dioramaUiStore, isLinkLit } from "./diorama-ui-store";
+import { dioramaUiStore } from "./diorama-ui-store";
 import { updateDriftingParticle } from "./drifting-particles";
 import { approach } from "./easing";
 import { fireFlicker, lanternFlicker } from "./flicker";
 import { LabelTracker } from "./label-tracker";
 import { LanternGlare } from "./lantern-glare";
+import { GroundGrid } from "./walls/ground-grid";
+import { HologramWalls } from "./walls/hologram-walls";
 import { createFlickerUniforms, type FlickerUniforms } from "./materials";
 import { smokeOpacity, sparkOpacity } from "./particle-cycle";
 import { prepareCampfireScene, type CampfireScene } from "./prepare-campfire-scene";
@@ -41,11 +43,11 @@ const animateCampfire = (
   for (const particle of campfire.sparks) {
     updateDriftingParticle(particle, timeSeconds, sparkOpacity);
   }
-  const uiState = dioramaUiStore.getSnapshot();
+  const { highlightedId } = dioramaUiStore.getSnapshot();
   for (const target of campfire.targets) {
     target.highlight.value = approach({
       current: target.highlight.value,
-      target: isLinkLit(target.link.id, uiState) ? 1 : 0,
+      target: target.link.id === highlightedId ? 1 : 0,
       deltaSeconds,
       ratePerSecond: HIGHLIGHT_FADE_PER_SECOND,
     });
@@ -129,11 +131,14 @@ export function CampfireDiorama({ onReady, onOpen, labels }: CampfireDioramaProp
       />
       <CampfireFlame center={campfire.fireCenter} />
       <LanternGlare center={campfire.lanternGlowCenter} flicker={flicker} />
+      <HologramWalls placements={campfire.walls} />
+      <GroundGrid placement={campfire.groundGrid} />
       <LabelTracker targets={campfire.targets} labels={labels} />
       <CameraRig
         position={campfire.cameraPosition}
         quaternion={campfire.cameraQuaternion}
         focus={campfire.fireCenter}
+        framingPoints={campfire.framingPoints}
       />
     </>
   );

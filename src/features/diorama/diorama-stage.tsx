@@ -37,7 +37,6 @@ export function DioramaStage() {
   const openLink = useCallback(
     (link: DioramaLink) => {
       dioramaUiStore.clearHighlight();
-      dioramaUiStore.hideAll();
       if (link.opensInNewTab) {
         window.open(link.href, "_blank", "noopener,noreferrer");
         return;

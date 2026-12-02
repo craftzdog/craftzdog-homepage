@@ -13,6 +13,7 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@fontsource/dotgothic16": "^5.3.1",
     "@react-three/fiber": "^9.8.2",
     "hono": "^4.13.17",
     "react": "~19.3.1",

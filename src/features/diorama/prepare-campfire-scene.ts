@@ -2,6 +2,13 @@ import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { Box3, Quaternion, Vector3, type Material, type Mesh, type Object3D } from "three/webgpu";
 import { DIORAMA_LINKS, findLinkForNodeName, type DioramaLink } from "./diorama-links";
 import { createDriftingParticle, type DriftingParticle } from "./drifting-particles";
+import { VOXEL_SIZE_METERS } from "./voxel";
+import {
+  groundGridPlacement,
+  wallPlacements,
+  type GroundGridPlacement,
+  type WallPlacements,
+} from "./walls/wall-geometry";
 import {
   createBakedVoxelMaterial,
   createEmberMaterial,
@@ -19,6 +26,8 @@ const LANTERN_GLASS_NODE = "lantern_glass";
 const CAMERA_NODE = "diorama_camera";
 const SMOKE_NODE_PREFIX = "smoke_";
 const SPARK_NODE_PREFIX = "spark_";
+const TERRAIN_NODE = "terrain";
+const FLOOR_HEIGHT_VOXELS = 20;
 
 /** A clickable object in the scene. */
 export type CampfireTarget = {
@@ -34,6 +43,10 @@ export type CampfireScene = {
   smoke: Array<DriftingParticle>;
   sparks: Array<DriftingParticle>;
   targets: Array<CampfireTarget>;
+  walls: WallPlacements;
+  groundGrid: GroundGridPlacement;
+  /** Points that must stay on screen: the island's corners and the walls' tops */
+  framingPoints: Array<Vector3>;
   fireCenter: Vector3;
   lanternGlowCenter: Vector3;
   cameraPosition: Vector3;
@@ -64,6 +77,11 @@ const createStaticMaterialSet = (flicker: FlickerUniforms, highlight: HighlightU
   ]);
   return (exportedName: string) => byExportedName.get(exportedName) ?? bakedVoxel;
 };
+
+const boxCorners = (box: Box3): Array<Vector3> =>
+  [box.min.x, box.max.x].flatMap((x) =>
+    [box.min.y, box.max.y].flatMap((y) => [box.min.z, box.max.z].map((z) => new Vector3(x, y, z))),
+  );
 
 const labelAnchorOf = (root: Object3D, link: DioramaLink): Vector3 => {
   const bounds = new Box3();
@@ -136,6 +154,14 @@ export function prepareCampfireScene(
     light.removeFromParent();
   }
 
+  const island = new Box3().setFromObject(requireNode(root, TERRAIN_NODE));
+  const floorY = island.min.y + FLOOR_HEIGHT_VOXELS * VOXEL_SIZE_METERS;
+  const walls = wallPlacements(island, floorY);
+  const framingPoints = [
+    ...boxCorners(island),
+    ...walls.topCorners.map((corner) => new Vector3(corner.x, corner.y, corner.z)),
+  ];
+
   const cameraNode = requireNode(root, CAMERA_NODE);
   const lanternGlowCenter = new Box3()
     .setFromObject(requireNode(root, LANTERN_GLASS_NODE))
@@ -146,6 +172,9 @@ export function prepareCampfireScene(
     smoke,
     sparks,
     targets,
+    walls,
+    groundGrid: groundGridPlacement(island),
+    framingPoints,
     fireCenter: requireNode(root, FIRE_CENTER_NODE).getWorldPosition(new Vector3()),
     lanternGlowCenter,
     cameraPosition: cameraNode.getWorldPosition(new Vector3()),

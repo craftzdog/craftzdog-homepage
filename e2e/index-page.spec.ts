@@ -12,21 +12,27 @@ test.describe("Index page", () => {
     await expect(page.getByRole("link", { name: "Takuya Matsuyama" })).toBeVisible();
   });
 
-  test("shows every clickable object with the ? button, and hides them with Escape", async ({
-    page,
-  }) => {
+  test("welcomes the visitor on the hologram walls", async ({ page, isMobile }) => {
     await page.goto("/");
-    const guideButton = page.getByRole("button", { name: "Show what you can click" });
-    const labels = page.locator("[data-object-label]");
-    await guideButton.click({ timeout: SCENE_TIMEOUT_MS });
-    await expect(guideButton).toHaveAttribute("aria-pressed", "true");
-    await expect(labels).toHaveCount(7);
-    for (const label of await labels.all()) {
-      await expect(label).toHaveCSS("opacity", "1");
-    }
-    await page.keyboard.press("Escape");
-    await expect(guideButton).toHaveAttribute("aria-pressed", "false");
-    await expect(labels.first()).toHaveCSS("opacity", "0");
+    await expect(page.locator("canvas")).toHaveAttribute(
+      "data-wall-content",
+      isMobile ? "welcome-touch" : "welcome",
+      { timeout: SCENE_TIMEOUT_MS },
+    );
+  });
+
+  test("previews a page on the walls while its link is focused", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Phones have no keyboard focus to test.");
+    await page.goto("/");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-wall-content", "welcome", {
+      timeout: SCENE_TIMEOUT_MS,
+    });
+    const worksLink = page.getByRole("link", { name: "Works" });
+    await worksLink.focus();
+    await expect(canvas).toHaveAttribute("data-wall-content", "works");
+    await worksLink.blur();
+    await expect(canvas).toHaveAttribute("data-wall-content", "welcome");
   });
 
   test("lists every destination as a text link in the page's HTML", async ({ page }) => {
@@ -79,6 +85,5 @@ test.describe("Index page", () => {
     });
     await expect(page.locator(`${stage} img`)).toHaveAttribute("src", "/images/diorama-still.jpg");
     await expect(page.getByRole("link", { name: "About me" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Show what you can click" })).toHaveCount(0);
   });
 });
