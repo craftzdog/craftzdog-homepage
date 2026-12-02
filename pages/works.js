@@ -7,6 +7,8 @@ import thumbInkdrop from '../public/images/works/inkdrop_eyecatch.png'
 import thumbWalknote from '../public/images/works/walknote_eyecatch.png'
 import thumbFourPainters from '../public/images/works/the-four-painters_eyecatch.jpg'
 import thumbMenkiki from '../public/images/works/menkiki_eyecatch.png'
+import thumbQuickBase64 from '../public/images/works/quickbase64_eyecatch.png'
+import thumbSolarizedOsaka from '../public/images/works/solarized-osaka_eyecatch.png'
 import thumbMargelo from '../public/images/works/margelo_eyecatch.png'
 import thumbModeTokyo from '../public/images/works/modetokyo_eyecatch.png'
 import thumbStyly from '../public/images/works/styly_eyecatch.png'
@@ -26,6 +28,25 @@ const Works = () => (
           <WorkGridItem id="inkdrop" title="Inkdrop" thumbnail={thumbInkdrop}>
             A Markdown note app for developers and their AI agents, with
             encrypted sync on every platform
+          </WorkGridItem>
+        </Section>
+        <Section>
+          <WorkGridItem
+            id="quickbase64"
+            title="react-native-quick-base64"
+            thumbnail={thumbQuickBase64}
+          >
+            A blazing fast, native Base64 module for React Native written in C++
+            and JSI
+          </WorkGridItem>
+        </Section>
+        <Section>
+          <WorkGridItem
+            id="solarized-osaka"
+            title="Solarized Osaka"
+            thumbnail={thumbSolarizedOsaka}
+          >
+            A Solarized-inspired dark theme for Neovim with 1k+ stars on GitHub
           </WorkGridItem>
         </Section>
         <Section>
