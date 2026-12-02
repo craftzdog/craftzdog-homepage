@@ -6,7 +6,7 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   test: {
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
   fmt: {},
   lint: {

@@ -1,16 +1,19 @@
-import { Link } from "waku";
+import { PageHeading } from "../components/page-heading";
+import { PageMeta, pageTitle } from "../components/page-meta";
+import { TextLink } from "../components/text-link";
 
 export default async function NotFoundPage() {
   return (
     <>
-      <title>Not found - Takuya Matsuyama</title>
-      <article>
-        <h1 className="text-3xl font-bold tracking-tight">Not found</h1>
-        <p className="mt-4 text-stone-300">There is nothing at this address.</p>
-        <Link to="/" className="mt-6 inline-block text-amber-300 underline underline-offset-4">
-          Back to the campsite
-        </Link>
-      </article>
+      <PageMeta
+        title={pageTitle("Not found")}
+        description="The page you're looking for was not found."
+      />
+      <PageHeading>Not found</PageHeading>
+      <p className="mt-4 text-stone-300">{"The page you're looking for was not found."}</p>
+      <p className="mt-6">
+        <TextLink href="/">Return to home</TextLink>
+      </p>
     </>
   );
 }

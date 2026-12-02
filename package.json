@@ -10,6 +10,7 @@
     "typegen": "waku router typegen",
     "test:e2e": "playwright test",
     "capture:stills": "vpx scripts/capture-diorama-stills.ts",
+    "build:images": "vpx scripts/build-images.ts",
     "prepare": "vp config"
   },
   "dependencies": {
@@ -23,15 +24,20 @@
     "waku": "1.0.0-rc.5"
   },
   "devDependencies": {
+    "@mdx-js/rollup": "^3.1.1",
     "@nkzw/oxlint-config": "^4.1.0",
     "@playwright/test": "^1.65.1",
     "@rolldown/plugin-babel": "^0.2.4",
     "@tailwindcss/vite": "4.3.3",
+    "@types/mdx": "^2.0.14",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "vite-plus": "catalog:"

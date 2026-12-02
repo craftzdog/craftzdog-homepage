@@ -26,6 +26,10 @@ const originStyle = (origin: ScreenPoint | null): CSSProperties | undefined =>
       } as CSSProperties)
     : undefined;
 
+const scrollToTop = (scrollArea: HTMLElement | null) => {
+  scrollArea?.scrollTo({ top: 0 });
+};
+
 const openAsModal = (dialog: HTMLDialogElement | null, content: HTMLElement | null) => {
   if (dialog && !dialog.open) {
     dialog.showModal();
@@ -56,6 +60,10 @@ export function TerminalPanel({ title, path, onClosed, children }: TerminalPanel
   const [isClosing, setIsClosing] = useState(false);
   const titleId = useId();
   const isMoreBelow = useMoreBelow(contentRef);
+
+  useEffect(() => {
+    scrollToTop(contentRef.current);
+  }, [title]);
 
   useEffect(() => {
     forgetPanelOrigin();
@@ -95,7 +103,7 @@ export function TerminalPanel({ title, path, onClosed, children }: TerminalPanel
       onCancel={closeOnEscape}
       onClick={closeOnClickOutsideWindow}
     >
-      <div className="pixel-box relative flex h-full w-full flex-col sm:h-[min(100%,48rem)] sm:max-w-3xl">
+      <div className="pixel-box relative flex h-full w-full flex-col sm:h-[min(100%,48rem)] sm:max-w-3xl lg:h-[min(100%,60rem)] lg:max-w-5xl">
         <div className="flex shrink-0 items-center gap-3 border-b-4 border-night-sky px-5 py-3 font-pixel text-campfire">
           <TypedTitle key={title} id={titleId} text={title} />
           <button
@@ -110,7 +118,7 @@ export function TerminalPanel({ title, path, onClosed, children }: TerminalPanel
         <div
           ref={contentRef}
           tabIndex={-1}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-5 pb-10 outline-none sm:px-8"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-12 text-lg outline-none sm:px-10"
         >
           <div>{children}</div>
         </div>
