@@ -2,7 +2,7 @@ import { useFrame, useLoader, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import type { Object3D } from "three/webgpu";
+import type { Object3D, WebGPURenderer } from "three/webgpu";
 import { CameraRig } from "./camera-rig";
 import { CampfireFlame } from "./campfire-flame";
 import { DRACO_DECODER_PATHS, MODEL_URL } from "./diorama-assets";
@@ -18,6 +18,7 @@ import { HologramWalls } from "./walls/hologram-walls";
 import { createFlickerUniforms, type FlickerUniforms } from "./materials";
 import { smokeOpacity, sparkOpacity } from "./particle-cycle";
 import { prepareCampfireScene, type CampfireScene } from "./prepare-campfire-scene";
+import { SceneRender } from "./scene-render";
 import { clickPointerType, resolveSelectIntent } from "./select-intent";
 
 const HIGHLIGHT_FADE_PER_SECOND = 10;
@@ -108,13 +109,16 @@ type CampfireDioramaProps = {
   onOpen: (link: DioramaLink) => void;
   /** Each object's label, by link id; the scene keeps them next to their objects */
   labels: ReadonlyMap<string, HTMLElement>;
+  /** Draws the scene once it has started; `null` until then */
+  renderer: WebGPURenderer | null;
 };
 
 /**
  * The voxel campsite: the model, its flame, smoke, sparks, flickering lights and camera.
  * Hovering an object highlights it; clicking it, or tapping it twice, opens its link.
+ * The clickable objects' edges glow while highlighted and shine now and then.
  */
-export function CampfireDiorama({ onReady, onOpen, labels }: CampfireDioramaProps) {
+export function CampfireDiorama({ onReady, onOpen, labels, renderer }: CampfireDioramaProps) {
   const gltf = useLoader(GLTFLoader, MODEL_URL, useDracoDecoder);
   const flicker = useMemo(() => createFlickerUniforms(), []);
   const campfire = useMemo(() => prepareCampfireScene(gltf, flicker), [gltf, flicker]);
@@ -149,6 +153,7 @@ export function CampfireDiorama({ onReady, onOpen, labels }: CampfireDioramaProp
       <LanternGlare center={campfire.lanternGlowCenter} flicker={flicker} />
       <HologramWalls placements={campfire.walls} />
       <GroundGrid placement={campfire.groundGrid} />
+      {renderer && <SceneRender renderer={renderer} glowingObjects={campfire.targets} />}
       <LabelTracker targets={campfire.targets} labels={labels} />
       <CameraRig
         position={campfire.cameraPosition}

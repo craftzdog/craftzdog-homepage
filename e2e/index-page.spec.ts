@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 const stage = "[data-diorama-status]";
 const SCENE_TIMEOUT_MS = 30_000;
+/** Rendering the diorama in software makes navigation slow in headless browsers. */
+const NAVIGATION_TIMEOUT_MS = 15_000;
 
 test.describe("Index page", () => {
   test("shows the site name over the diorama", async ({ page }) => {
@@ -73,7 +75,7 @@ test.describe("Index page", () => {
       canvas.dataset.mountedBeforeNavigation = "true";
     });
     await page.getByRole("link", { name: "About me" }).dispatchEvent("click");
-    await expect(page).toHaveURL(/\/about$/);
+    await expect(page).toHaveURL(/\/about$/, { timeout: NAVIGATION_TIMEOUT_MS });
     await expect(page.locator("canvas")).toHaveAttribute("data-mounted-before-navigation", "true");
   });
 

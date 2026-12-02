@@ -12,13 +12,11 @@ import {
 import {
   createBakedVoxelMaterial,
   createEmberMaterial,
-  createHighlightUniform,
   createLanternGlassMaterial,
   createPaintingMaterial,
   createSmokeMaterial,
   createSparkMaterial,
   type FlickerUniforms,
-  type HighlightUniform,
 } from "./materials";
 
 const FIRE_CENTER_NODE = "fire_center";
@@ -32,9 +30,12 @@ const FLOOR_HEIGHT_VOXELS = 20;
 /** A clickable object in the scene. */
 export type CampfireTarget = {
   link: DioramaLink;
-  highlight: HighlightUniform;
+  /** 0 at rest, 1 while highlighted, eased in between; drives the object's edge glow */
+  highlight: { value: number };
   /** The top centre of the object, where its label points, in world space */
   labelAnchor: Vector3;
+  /** The object's meshes, whose outer edges shine to show it can be clicked */
+  meshes: Array<Mesh>;
 };
 
 /** The campfire model, ready to render, plus the points the effects attach to. */
@@ -68,12 +69,12 @@ const requireNode = (root: Object3D, name: string): Object3D => {
 const materialName = (mesh: Mesh): string =>
   Array.isArray(mesh.material) ? "" : (mesh.material as Material).name;
 
-const createStaticMaterialSet = (flicker: FlickerUniforms, highlight: HighlightUniform) => {
-  const bakedVoxel = createBakedVoxelMaterial(flicker, highlight);
+const createStaticMaterialSet = (flicker: FlickerUniforms) => {
+  const bakedVoxel = createBakedVoxelMaterial(flicker);
   const byExportedName = new Map<string, Material>([
-    ["ember_glow", createEmberMaterial(highlight)],
-    ["lantern_glow", createLanternGlassMaterial(flicker, highlight)],
-    ["painting", createPaintingMaterial(flicker, highlight)],
+    ["ember_glow", createEmberMaterial()],
+    ["lantern_glow", createLanternGlassMaterial(flicker)],
+    ["painting", createPaintingMaterial(flicker)],
   ]);
   return (exportedName: string) => byExportedName.get(exportedName) ?? bakedVoxel;
 };
@@ -111,13 +112,12 @@ export function prepareCampfireScene(
 
   const targets = DIORAMA_LINKS.map((link) => ({
     link,
-    highlight: createHighlightUniform(),
+    highlight: { value: 0 },
     labelAnchor: labelAnchorOf(root, link),
+    meshes: [] as Array<Mesh>,
   }));
-  const materialSetFor = new Map(
-    targets.map((target) => [target.link.id, createStaticMaterialSet(flicker, target.highlight)]),
-  );
-  const unclickableMaterials = createStaticMaterialSet(flicker, createHighlightUniform());
+  const targetFor = new Map(targets.map((target) => [target.link.id, target]));
+  const materialFor = createStaticMaterialSet(flicker);
 
   const exportedLights: Array<Object3D> = [];
   const smoke: Array<DriftingParticle> = [];
@@ -133,7 +133,9 @@ export function prepareCampfireScene(
     }
     object.frustumCulled = false;
     const link = findLinkForNodeName(object.name);
-    if (!link) {
+    if (link) {
+      targetFor.get(link.id)?.meshes.push(object);
+    } else {
       object.raycast = ignoreRaycast;
     }
     if (object.name.startsWith(SMOKE_NODE_PREFIX)) {
@@ -145,7 +147,6 @@ export function prepareCampfireScene(
       object.material = material;
       sparks.push(createDriftingParticle(object, material, gltf.animations));
     } else {
-      const materialFor = (link && materialSetFor.get(link.id)) ?? unclickableMaterials;
       object.material = materialFor(materialName(object));
     }
   });

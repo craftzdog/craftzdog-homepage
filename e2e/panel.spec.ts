@@ -66,6 +66,7 @@ test.describe("Page panel", () => {
     });
     await page.getByRole("link", { name: "About me" }).dispatchEvent("click");
     const panel = page.getByRole("dialog", { name: "~/about" });
+    await expect(panel).toBeVisible({ timeout: NAVIGATION_TIMEOUT_MS });
     await waitForOpenPanel(page);
     await panel.getByRole("button", { name: "Close" }).click();
     await expect(page).toHaveURL(/\/$/, { timeout: NAVIGATION_TIMEOUT_MS });

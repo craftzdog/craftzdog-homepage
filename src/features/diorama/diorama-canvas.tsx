@@ -1,7 +1,6 @@
 import { Canvas, type GLProps } from "@react-three/fiber";
 import { Suspense, useCallback, useState } from "react";
 import { WebGPURenderer } from "three/webgpu";
-import { BloomRender } from "./bloom-render";
 import { CampfireDiorama } from "./campfire-diorama";
 import type { DioramaLink } from "./diorama-links";
 import { dioramaUiStore } from "./diorama-ui-store";
@@ -48,8 +47,7 @@ export function DioramaCanvas({ onReady, onOpen, labels }: DioramaCanvasProps) {
     >
       <color attach="background" args={[NIGHT_SKY_COLOR]} />
       <Suspense fallback={null}>
-        <CampfireDiorama onReady={onReady} onOpen={onOpen} labels={labels} />
-        {renderer && <BloomRender renderer={renderer} />}
+        <CampfireDiorama onReady={onReady} onOpen={onOpen} labels={labels} renderer={renderer} />
       </Suspense>
     </Canvas>
   );

@@ -51,6 +51,15 @@ const materialOf = (root: Object3D, name: string) =>
   (root.getObjectByName(name) as Mesh).material as Material;
 
 describe("prepareCampfireScene", () => {
+  it("gives each clickable object its own meshes, for its edge shine", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    for (const target of campfire.targets) {
+      expect(target.meshes.map((mesh) => mesh.name).toSorted()).toEqual(
+        [...target.link.nodeNames].toSorted(),
+      );
+    }
+  });
+
   it("gives glowing meshes their glow material, not the baked one", () => {
     const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
     expect(materialOf(campfire.root, "lantern_glass")).not.toBe(materialOf(campfire.root, "dog"));
@@ -68,14 +77,9 @@ describe("prepareCampfireScene", () => {
     expect(campfire.root.getObjectByName("fire_light")).toBeUndefined();
   });
 
-  it("gives every clickable object its own materials", () => {
+  it("shares one baked material across clickable and other voxel meshes", () => {
     const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
-    expect(materialOf(campfire.root, "dog")).not.toBe(materialOf(campfire.root, "backpack"));
-    expect(materialOf(campfire.root, "dog")).not.toBe(materialOf(campfire.root, "terrain"));
-  });
-
-  it("lets the parts of one object share its materials", () => {
-    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    expect(materialOf(campfire.root, "dog")).toBe(materialOf(campfire.root, "terrain"));
     expect(materialOf(campfire.root, "kettle")).toBe(materialOf(campfire.root, "fire_logs"));
   });
 
