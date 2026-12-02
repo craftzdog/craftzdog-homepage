@@ -1,5 +1,19 @@
 node_modules
-.next
 dist
-.vercel
+.env*
+*.tsbuildinfo
+.cache
+.DS_Store
+*.pem
+/resources/
+/test-results/
+/playwright-report/
+!.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# dotenv environment variable files
 .env
+.env.*
+!.env.example
+/.vercel/

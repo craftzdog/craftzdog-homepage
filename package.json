@@ -1,33 +1,52 @@
 {
   "name": "craftzdog-homepage",
-  "version": "1.0.0",
-  "description": "Takuya's website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev -H 0.0.0.0",
-    "build": "next build",
-    "start": "next start",
-    "prettier": "prettier --write .",
-    "lint": "next lint"
+    "dev": "waku dev",
+    "build": "waku build",
+    "start": "waku start",
+    "typegen": "waku router typegen",
+    "test:e2e": "playwright test",
+    "capture:stills": "vpx scripts/capture-diorama-stills.ts",
+    "build:images": "vpx scripts/build-images.ts",
+    "prepare": "vp config"
   },
-  "keywords": [],
-  "author": "Takuya Matsuyama",
-  "license": "MIT",
   "dependencies": {
-    "@chakra-ui/icons": "^2.1.1",
-    "@chakra-ui/react": "^2.8.1",
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@vercel/analytics": "^1.1.1",
-    "framer-motion": "^10.16.4",
-    "next": "^13.5.6",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^4.11.0",
-    "three": "^0.157.0"
+    "@fontsource/dotgothic16": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "hono": "^4.13.17",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "react-server-dom-webpack": "~19.3.1",
+    "three": "^0.187.0",
+    "waku": "1.0.0-rc.5"
   },
   "devDependencies": {
-    "eslint": "^8.52.0",
-    "eslint-config-next": "^13.5.6",
-    "prettier": "^3.0.3"
+    "@mdx-js/rollup": "^3.1.1",
+    "@nkzw/oxlint-config": "^4.1.0",
+    "@playwright/test": "^1.65.1",
+    "@rolldown/plugin-babel": "^0.2.4",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/mdx": "^2.0.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.21.0",
+      "onFail": "download"
+    }
   }
 }
