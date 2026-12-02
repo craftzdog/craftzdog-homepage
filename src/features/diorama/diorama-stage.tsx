@@ -7,6 +7,7 @@ import { SCENE_ASSET_URLS } from "./diorama-assets";
 import type { DioramaLink } from "./diorama-links";
 import { dioramaUiStore, useDioramaUiState } from "./diorama-ui-store";
 import { DioramaActionBar } from "./diorama-action-bar";
+import { LoadingIndicator } from "./loading-indicator";
 import { ObjectLabels } from "./object-labels";
 import { toRouteHref } from "./route-href";
 import { SceneErrorBoundary } from "./scene-error-boundary";
@@ -87,6 +88,7 @@ export function DioramaStage() {
           <link key={url} rel="preload" href={url} as="fetch" crossOrigin="anonymous" />
         ))}
       </div>
+      {sceneStatus === "loading" && <LoadingIndicator />}
       <DioramaActionBar onOpen={openLink} />
     </>
   );

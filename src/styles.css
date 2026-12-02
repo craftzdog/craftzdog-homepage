@@ -62,6 +62,16 @@
     }
   }
 
+  .pixel-loader-cell {
+    opacity: 0.15;
+    animation: pixel-loader-trail 0.8s steps(1, end) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      opacity: 0.6;
+      animation: none;
+    }
+  }
+
   .terminal-panel {
     --pixel: 4px;
     transform-origin: var(--panel-origin-x, 50%) var(--panel-origin-y, 50%);
@@ -166,6 +176,22 @@
 @keyframes pixel-fade-out {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes pixel-loader-trail {
+  0% {
+    opacity: 1;
+  }
+  12.5% {
+    opacity: 0.6;
+  }
+  25% {
+    opacity: 0.3;
+  }
+  37.5%,
+  100% {
+    opacity: 0.15;
   }
 }
 
