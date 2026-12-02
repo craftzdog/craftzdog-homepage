@@ -3,6 +3,7 @@ import "../styles.css";
 import type { ReactNode } from "react";
 import { Footer } from "../components/footer";
 import { Header } from "../components/header";
+import { DioramaStage } from "../features/diorama/diorama-stage";
 
 type RootLayoutProps = { children: ReactNode };
 
@@ -20,6 +21,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         precedence="font"
       />
+      <DioramaStage />
       <Header />
       <main className="m-6 flex items-center *:min-h-64 *:min-w-64 lg:m-0 lg:min-h-svh lg:justify-center">
         {children}

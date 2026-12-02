@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+@theme {
+  --color-night-sky: #263361;
+}
