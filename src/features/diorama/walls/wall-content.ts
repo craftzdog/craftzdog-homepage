@@ -19,7 +19,7 @@ const welcomeContent = (isTouch: boolean): WallContent => ({
   heading: "Welcome to my homepage",
   lines: ["I'm Takuya, an indie app developer in Japan."],
   rightText: isTouch
-    ? "Tap once to preview, twice to open."
+    ? "Tap something to see where it leads."
     : "Hover over something to see where it leads. Click to open it.",
   thumbnailUrl: null,
 });

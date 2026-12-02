@@ -157,7 +157,7 @@ const Newsletter = () => (
     </p>
     <ExternalLink
       href={NEWSLETTER_SIGNUP_URL}
-      className="inline-block bg-campfire px-4 py-2 font-bold text-night-sky outline-none hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-campfire focus-visible:ring-offset-2 focus-visible:ring-offset-night-sky"
+      className="inline-block bg-campfire px-4 py-2 font-pixel text-lg text-night-sky outline-none hover:bg-amber-200 focus-visible:ring-2 focus-visible:ring-campfire focus-visible:ring-offset-2 focus-visible:ring-offset-night-sky"
     >
       Sign up my newsletter here
     </ExternalLink>

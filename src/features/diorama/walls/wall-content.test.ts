@@ -14,7 +14,7 @@ describe("wallContentFor", () => {
   it("explains taps on touch screens", () => {
     const content = wallContentFor({ highlightedId: null, panelPageId: null, isTouch: true });
     expect(content.key).toBe("welcome-touch");
-    expect(content.rightText).toBe("Tap once to preview, twice to open.");
+    expect(content.rightText).toBe("Tap something to see where it leads.");
   });
 
   it("previews the highlighted object's page", () => {
