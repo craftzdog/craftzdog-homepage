@@ -22,7 +22,7 @@ const Work = () => (
         agency based in Vienna, Austria.
       </P>
       <P>
-        <Link href="https://twitter.com/mrousavy" target="_blank">
+        <Link href="https://x.com/mrousavy" target="_blank">
           Marc Rousavy <ExternalLinkIcon mx="2px" />
         </Link>
         , the founder of the agency, is my friend from the React Native

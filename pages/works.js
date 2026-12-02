@@ -24,8 +24,8 @@ const Works = () => (
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
         <Section>
           <WorkGridItem id="inkdrop" title="Inkdrop" thumbnail={thumbInkdrop}>
-            A Markdown note-taking app with 100+ plugins, cross-platform and
-            encrypted data sync support
+            A Markdown note app for developers and their AI agents, with
+            encrypted sync on every platform
           </WorkGridItem>
         </Section>
         <Section>

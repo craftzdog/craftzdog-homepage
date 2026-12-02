@@ -49,12 +49,12 @@ const Posts = () => (
           <GridItem
             title="How I’ve Attracted The First 500 Paid Users For My SaaS That Costs $5/mo"
             thumbnail={thumb500PaidUsers}
-            href="https://blog.inkdrop.app/how-ive-attracted-the-first-500-paid-users-for-my-saas-that-costs-5-mo-7a5b94b8e820"
+            href="https://www.devas.life/how-ive-attracted-the-first-500-paid-users-for-my-saas-that-costs-5-mo/"
           />
           <GridItem
             title="I stopped setting a financial goal for my SaaS"
             thumbnail={thumbFinancialGoal}
-            href="https://blog.inkdrop.app/i-stopped-setting-a-financial-goal-for-my-saas-a92c3db65506"
+            href="https://www.devas.life/i-stopped-setting-a-financial-goal-for-my-saas/"
           />
         </SimpleGrid>
       </Section>
@@ -64,7 +64,7 @@ const Posts = () => (
           <GridItem
             title="How to Price Yourself as a Freelance Developer"
             thumbnail={thumbHowToPriceYourself}
-            href="https://blog.inkdrop.app/how-to-price-yourself-as-a-freelance-developer-3453dfd59d91"
+            href="https://www.devas.life/how-to-price-yourself-as-a-freelance-developer/"
           />
           <GridItem
             title="I made my React Native app 50x faster"

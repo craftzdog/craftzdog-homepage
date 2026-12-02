@@ -73,17 +73,17 @@ const Home = () => (
           Work
         </Heading>
         <Paragraph>
-          Takuya is a freelance and a full-stack developer based in Osaka with a
+          Takuya is a freelance full-stack developer based in Osaka with a
           passion for building digital services/stuff he wants. He has a knack
-          for all things launching products, from planning and designing all the
-          way to solving real-life problems with code. When not online, he loves
-          hanging out with his camera. Currently, he is living off of his own
-          product called{' '}
+          for all things related to launching products, from planning and
+          designing all the way to solving real-life problems with code. When
+          not online, he loves hanging out with his camera. Currently, he makes
+          a living from his own product called{' '}
           <Link as={NextLink} href="/works/inkdrop" passHref scroll={false}>
             Inkdrop
           </Link>
-          . He publishes content for marketing his products and his YouTube
-          channel called &quot;
+          . He publishes content to market his products, and his YouTube channel
+          &quot;
           <Link
             as={NextLink}
             href="https://www.youtube.com/devaslife"
@@ -126,8 +126,29 @@ const Home = () => (
           Worked at Yahoo! Japan (ヤフー株式会社入社)
         </BioSection>
         <BioSection>
-          <BioYear>2012 to present</BioYear>
-          Working as a freelancer
+          <BioYear>2012 to 2017</BioYear>
+          Worked as a freelancer
+        </BioSection>
+        <BioSection>
+          <BioYear>2017 to present</BioYear>
+          Making a living from{' '}
+          <Link as={NextLink} href="/works/inkdrop" passHref scroll={false}>
+            Inkdrop
+          </Link>
+        </BioSection>
+        <BioSection>
+          <BioYear>April 2022</BioYear>
+          Reached 100k subscribers on{' '}
+          <Link href="https://www.youtube.com/devaslife" target="_blank">
+            YouTube
+          </Link>
+        </BioSection>
+        <BioSection>
+          <BioYear>May 2024</BioYear>
+          Reached 200k subscribers on{' '}
+          <Link href="https://www.youtube.com/devaslife" target="_blank">
+            YouTube
+          </Link>
         </BioSection>
       </Section>
 
@@ -165,7 +186,7 @@ const Home = () => (
             </Link>
           </ListItem>
           <ListItem>
-            <Link href="https://twitter.com/inkdrop_app" target="_blank">
+            <Link href="https://x.com/inkdrop_app" target="_blank">
               <Button
                 variant="ghost"
                 colorScheme="teal"
@@ -176,7 +197,7 @@ const Home = () => (
             </Link>
           </ListItem>
           <ListItem>
-            <Link href="https://twitter.com/craftzdog" target="_blank">
+            <Link href="https://x.com/craftzdog" target="_blank">
               <Button
                 variant="ghost"
                 colorScheme="teal"
@@ -212,7 +233,7 @@ const Home = () => (
             title="Inkdrop"
             thumbnail={thumbInkdrop}
           >
-            A Markdown note-taking app
+            A Markdown note app for developers and their AI agents
           </GridItem>
         </SimpleGrid>
 
