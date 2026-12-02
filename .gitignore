@@ -5,6 +5,7 @@ dist
 .cache
 .DS_Store
 *.pem
+/resources/
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
