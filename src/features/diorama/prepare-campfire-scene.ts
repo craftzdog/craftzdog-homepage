@@ -1,14 +1,17 @@
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { Box3, Quaternion, Vector3, type Material, type Mesh, type Object3D } from "three/webgpu";
+import { DIORAMA_LINKS, findLinkForNodeName, type DioramaLink } from "./diorama-links";
 import { createDriftingParticle, type DriftingParticle } from "./drifting-particles";
 import {
   createBakedVoxelMaterial,
   createEmberMaterial,
+  createHighlightUniform,
   createLanternGlassMaterial,
   createPaintingMaterial,
   createSmokeMaterial,
   createSparkMaterial,
   type FlickerUniforms,
+  type HighlightUniform,
 } from "./materials";
 
 const FIRE_CENTER_NODE = "fire_center";
@@ -17,11 +20,20 @@ const CAMERA_NODE = "diorama_camera";
 const SMOKE_NODE_PREFIX = "smoke_";
 const SPARK_NODE_PREFIX = "spark_";
 
+/** A clickable object in the scene. */
+export type CampfireTarget = {
+  link: DioramaLink;
+  highlight: HighlightUniform;
+  /** The top centre of the object, where its label points, in world space */
+  labelAnchor: Vector3;
+};
+
 /** The campfire model, ready to render, plus the points the effects attach to. */
 export type CampfireScene = {
   root: Object3D;
   smoke: Array<DriftingParticle>;
   sparks: Array<DriftingParticle>;
+  targets: Array<CampfireTarget>;
   fireCenter: Vector3;
   lanternGlowCenter: Vector3;
   cameraPosition: Vector3;
@@ -29,6 +41,8 @@ export type CampfireScene = {
 };
 
 const isMesh = (object: Object3D): object is Mesh => (object as Mesh).isMesh === true;
+
+const ignoreRaycast = () => {};
 
 const requireNode = (root: Object3D, name: string): Object3D => {
   const node = root.getObjectByName(name);
@@ -41,19 +55,29 @@ const requireNode = (root: Object3D, name: string): Object3D => {
 const materialName = (mesh: Mesh): string =>
   Array.isArray(mesh.material) ? "" : (mesh.material as Material).name;
 
-const createStaticMaterials = (flicker: FlickerUniforms) => {
-  const bakedVoxel = createBakedVoxelMaterial(flicker);
+const createStaticMaterialSet = (flicker: FlickerUniforms, highlight: HighlightUniform) => {
+  const bakedVoxel = createBakedVoxelMaterial(flicker, highlight);
   const byExportedName = new Map<string, Material>([
-    ["ember_glow", createEmberMaterial()],
-    ["lantern_glow", createLanternGlassMaterial(flicker)],
-    ["painting", createPaintingMaterial(flicker)],
+    ["ember_glow", createEmberMaterial(highlight)],
+    ["lantern_glow", createLanternGlassMaterial(flicker, highlight)],
+    ["painting", createPaintingMaterial(flicker, highlight)],
   ]);
   return (exportedName: string) => byExportedName.get(exportedName) ?? bakedVoxel;
 };
 
+const labelAnchorOf = (root: Object3D, link: DioramaLink): Vector3 => {
+  const bounds = new Box3();
+  for (const nodeName of link.nodeNames) {
+    bounds.expandByObject(requireNode(root, nodeName));
+  }
+  const center = bounds.getCenter(new Vector3());
+  return new Vector3(center.x, bounds.max.y, center.z);
+};
+
 /**
  * Turns the loaded glTF into the diorama: replaces every exported material with its
- * baked-light node material, drops the exported lights, and collects the smoke and sparks.
+ * baked-light node material, drops the exported lights, collects the smoke and sparks,
+ * and sets up the clickable objects. Only clickable meshes respond to the pointer.
  * It works on a copy, so the same loaded glTF can be prepared more than once.
  *
  * @param gltf - The loaded campfire model
@@ -67,10 +91,19 @@ export function prepareCampfireScene(
   const root = gltf.scene.clone();
   root.updateMatrixWorld(true);
 
+  const targets = DIORAMA_LINKS.map((link) => ({
+    link,
+    highlight: createHighlightUniform(),
+    labelAnchor: labelAnchorOf(root, link),
+  }));
+  const materialSetFor = new Map(
+    targets.map((target) => [target.link.id, createStaticMaterialSet(flicker, target.highlight)]),
+  );
+  const unclickableMaterials = createStaticMaterialSet(flicker, createHighlightUniform());
+
   const exportedLights: Array<Object3D> = [];
   const smoke: Array<DriftingParticle> = [];
   const sparks: Array<DriftingParticle> = [];
-  const staticMaterialFor = createStaticMaterials(flicker);
 
   root.traverse((object) => {
     if ((object as { isLight?: boolean }).isLight) {
@@ -81,6 +114,10 @@ export function prepareCampfireScene(
       return;
     }
     object.frustumCulled = false;
+    const link = findLinkForNodeName(object.name);
+    if (!link) {
+      object.raycast = ignoreRaycast;
+    }
     if (object.name.startsWith(SMOKE_NODE_PREFIX)) {
       const material = createSmokeMaterial();
       object.material = material;
@@ -90,7 +127,8 @@ export function prepareCampfireScene(
       object.material = material;
       sparks.push(createDriftingParticle(object, material, gltf.animations));
     } else {
-      object.material = staticMaterialFor(materialName(object));
+      const materialFor = (link && materialSetFor.get(link.id)) ?? unclickableMaterials;
+      object.material = materialFor(materialName(object));
     }
   });
 
@@ -107,6 +145,7 @@ export function prepareCampfireScene(
     root,
     smoke,
     sparks,
+    targets,
     fireCenter: requireNode(root, FIRE_CENTER_NODE).getWorldPosition(new Vector3()),
     lanternGlowCenter,
     cameraPosition: cameraNode.getWorldPosition(new Vector3()),

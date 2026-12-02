@@ -11,7 +11,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const data = await getData();
 
   return (
-    <div className="font-['Nunito']">
+    <div className="font-['Nunito'] text-stone-100">
       <meta name="description" content={data.description} />
       <link rel="icon" type="image/png" href={data.icon} />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,18 +23,17 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       />
       <DioramaStage />
       <Header />
-      <main className="m-6 flex items-center *:min-h-64 *:min-w-64 lg:m-0 lg:min-h-svh lg:justify-center">
-        {children}
-      </main>
-      <Footer />
+      <main>{children}</main>
+      <Footer copyrightYear={data.copyrightYear} />
     </div>
   );
 }
 
 const getData = async () => {
   const data = {
-    description: "An internet website!",
+    description: "Takuya's homepage",
     icon: "/images/favicon.png",
+    copyrightYear: new Date().getFullYear(),
   };
 
   return data;

@@ -8,6 +8,8 @@
     "build": "waku build",
     "start": "waku start",
     "typegen": "waku router typegen",
+    "test:e2e": "playwright test",
+    "capture:stills": "vpx scripts/capture-diorama-stills.ts",
     "prepare": "vp config"
   },
   "dependencies": {
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@nkzw/oxlint-config": "^4.1.0",
+    "@playwright/test": "^1.65.1",
     "@rolldown/plugin-babel": "^0.2.4",
     "@tailwindcss/vite": "4.3.3",
     "@types/react": "^19.3.0",

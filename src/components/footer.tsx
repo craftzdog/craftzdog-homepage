@@ -1,18 +1,12 @@
-export const Footer = () => {
+type FooterProps = {
+  copyrightYear: number;
+};
+
+/** The copyright line, bottom left. */
+export const Footer = ({ copyrightYear }: FooterProps) => {
   return (
-    <footer className="p-6 lg:fixed lg:bottom-0 lg:left-0">
-      <div>
-        visit{" "}
-        <a
-          href="https://waku.gg/"
-          target="_blank"
-          rel="noreferrer"
-          className="mt-4 inline-block underline"
-        >
-          waku.gg
-        </a>{" "}
-        to learn more
-      </div>
+    <footer className="pointer-events-none fixed bottom-0 left-0 p-6 text-xs text-stone-300/60">
+      &copy; {copyrightYear} Takuya Matsuyama. All Rights Reserved.
     </footer>
   );
 };

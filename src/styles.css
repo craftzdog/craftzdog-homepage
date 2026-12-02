@@ -3,3 +3,16 @@
 @theme {
   --color-night-sky: #263361;
 }
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html {
+    background-color: var(--color-night-sky);
+  }
+}

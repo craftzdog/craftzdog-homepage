@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Quaternion, Vector3, type OrthographicCamera } from "three/webgpu";
 import { fitOrthographicFrustum, orbitAngles, type OrbitAngles } from "./camera-fit";
+import { approach } from "./easing";
 import { useAmbientMotion } from "./use-ambient-motion";
 
 const ISLAND_EXTENT = { halfWidth: 5.75, halfHeight: 4.3125 };
@@ -56,9 +57,23 @@ const fitCameraToViewport = (
   camera.updateProjectionMatrix();
 };
 
-const easeAngles = (current: OrbitAngles, target: OrbitAngles, easing: number): OrbitAngles => ({
-  azimuth: current.azimuth + (target.azimuth - current.azimuth) * easing,
-  elevation: current.elevation + (target.elevation - current.elevation) * easing,
+const easeAngles = (
+  current: OrbitAngles,
+  target: OrbitAngles,
+  deltaSeconds: number,
+): OrbitAngles => ({
+  azimuth: approach({
+    current: current.azimuth,
+    target: target.azimuth,
+    deltaSeconds,
+    ratePerSecond: ORBIT_EASING_PER_SECOND,
+  }),
+  elevation: approach({
+    current: current.elevation,
+    target: target.elevation,
+    deltaSeconds,
+    ratePerSecond: ORBIT_EASING_PER_SECOND,
+  }),
 });
 
 const usePointerPosition = () => {
@@ -97,8 +112,7 @@ export function CameraRig({ position, quaternion, focus }: CameraRigProps) {
 
   useFrame((_, deltaSeconds) => {
     const targetAngles = ambientMotion ? orbitAngles(pointer.current, ORBIT_MAX_DEGREES) : CENTERED;
-    const easing = 1 - Math.exp(-ORBIT_EASING_PER_SECOND * deltaSeconds);
-    currentAngles.current = easeAngles(currentAngles.current, targetAngles, easing);
+    currentAngles.current = easeAngles(currentAngles.current, targetAngles, deltaSeconds);
     placeCameraOnOrbit(camera, orbit, currentAngles.current);
   });
 

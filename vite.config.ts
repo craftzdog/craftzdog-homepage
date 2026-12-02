@@ -5,6 +5,9 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
+  test: {
+    include: ["src/**/*.test.ts"],
+  },
   fmt: {
     ignorePatterns: ["public/draco/**"],
   },

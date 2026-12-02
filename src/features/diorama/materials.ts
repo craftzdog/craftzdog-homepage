@@ -18,6 +18,17 @@ const EMBER_AND_LANTERN_GLOW = 4;
 const SPARK_GLOW = 6;
 const GLARE_COLOR = "#ffc670";
 const GLARE_OPACITY = 0.28;
+const HIGHLIGHT_GAIN = 0.6;
+
+/** 0 at rest, 1 when the object is highlighted; eased in between. */
+export type HighlightUniform = UniformNode<"float">;
+
+/** Creates a highlight uniform for one clickable object, starting at rest. */
+export function createHighlightUniform(): HighlightUniform {
+  return uniform(0);
+}
+
+const brighten = (highlight: HighlightUniform) => float(1).add(highlight.mul(HIGHLIGHT_GAIN));
 
 /** Brightness multipliers that animate every frame, shared by all diorama materials. */
 export type FlickerUniforms = {
@@ -43,31 +54,46 @@ const bakedLight = (flicker: FlickerUniforms) => {
  * Unlit material for voxel meshes whose lighting is baked into vertex colours:
  * `color` holds the albedo, `color_1`–`color_3` the base, fire and lantern light.
  */
-export function createBakedVoxelMaterial(flicker: FlickerUniforms): Material {
+export function createBakedVoxelMaterial(
+  flicker: FlickerUniforms,
+  highlight: HighlightUniform,
+): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
-  material.colorNode = vertexColor(0).rgb.mul(bakedLight(flicker));
+  material.colorNode = vertexColor(0).rgb.mul(bakedLight(flicker)).mul(brighten(highlight));
   return material;
 }
 
 /** Like {@link createBakedVoxelMaterial}, but the painting faintly lights itself so it reads at night. */
-export function createPaintingMaterial(flicker: FlickerUniforms): Material {
+export function createPaintingMaterial(
+  flicker: FlickerUniforms,
+  highlight: HighlightUniform,
+): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
   const albedo = vertexColor(0).rgb;
-  material.colorNode = albedo.mul(bakedLight(flicker)).add(albedo.mul(PAINTING_SELF_GLOW));
+  material.colorNode = albedo
+    .mul(bakedLight(flicker))
+    .add(albedo.mul(PAINTING_SELF_GLOW))
+    .mul(brighten(highlight));
   return material;
 }
 
 /** Glowing embers in the fire pit. */
-export function createEmberMaterial(): Material {
+export function createEmberMaterial(highlight: HighlightUniform): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
-  material.colorNode = vertexColor(0).rgb.mul(EMBER_AND_LANTERN_GLOW);
+  material.colorNode = vertexColor(0).rgb.mul(EMBER_AND_LANTERN_GLOW).mul(brighten(highlight));
   return material;
 }
 
 /** The lantern's glass, which brightens and dims with the lantern light. */
-export function createLanternGlassMaterial(flicker: FlickerUniforms): Material {
+export function createLanternGlassMaterial(
+  flicker: FlickerUniforms,
+  highlight: HighlightUniform,
+): Material {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide });
-  material.colorNode = vertexColor(0).rgb.mul(EMBER_AND_LANTERN_GLOW).mul(flicker.lantern);
+  material.colorNode = vertexColor(0)
+    .rgb.mul(EMBER_AND_LANTERN_GLOW)
+    .mul(flicker.lantern)
+    .mul(brighten(highlight));
   return material;
 }
 

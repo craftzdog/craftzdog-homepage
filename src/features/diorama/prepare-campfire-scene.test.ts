@@ -10,6 +10,7 @@ import {
   type Material,
 } from "three/webgpu";
 import { describe, expect, it } from "vite-plus/test";
+import { DIORAMA_LINKS } from "./diorama-links";
 import { createFlickerUniforms } from "./materials";
 import { prepareCampfireScene } from "./prepare-campfire-scene";
 
@@ -26,11 +27,19 @@ const named = <T extends Object3D>(object: T, name: string): T => {
   return object;
 };
 
+const MATERIAL_NAME_BY_NODE = new Map([
+  ["lantern_glass", "lantern_glow"],
+  ["fire_embers", "ember_glow"],
+  ["painting", "painting"],
+]);
+
 const createModel = (): Pick<GLTF, "scene" | "animations"> => {
   const scene = new Group();
   scene.add(
-    namedMesh("dog", "voxel"),
-    namedMesh("lantern_glass", "lantern_glow"),
+    namedMesh("terrain", "voxel"),
+    ...DIORAMA_LINKS.flatMap((link) => link.nodeNames).map((nodeName) =>
+      namedMesh(nodeName, MATERIAL_NAME_BY_NODE.get(nodeName) ?? "voxel"),
+    ),
     named(new Object3D(), "fire_center"),
     named(new PerspectiveCamera(), "diorama_camera"),
     named(new PointLight(), "fire_light"),
@@ -57,6 +66,36 @@ describe("prepareCampfireScene", () => {
   it("removes the exported lights", () => {
     const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
     expect(campfire.root.getObjectByName("fire_light")).toBeUndefined();
+  });
+
+  it("gives every clickable object its own materials", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    expect(materialOf(campfire.root, "dog")).not.toBe(materialOf(campfire.root, "backpack"));
+    expect(materialOf(campfire.root, "dog")).not.toBe(materialOf(campfire.root, "terrain"));
+  });
+
+  it("lets the parts of one object share its materials", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    expect(materialOf(campfire.root, "kettle")).toBe(materialOf(campfire.root, "fire_logs"));
+  });
+
+  it("creates a resting highlight and a label anchor for every link", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    expect(campfire.targets.map((target) => target.link.id)).toEqual(
+      DIORAMA_LINKS.map((link) => link.id),
+    );
+    for (const target of campfire.targets) {
+      expect(target.highlight.value).toBe(0);
+      expect(target.labelAnchor.y).toBeCloseTo(0.5);
+    }
+  });
+
+  it("only lets clickable meshes respond to the pointer", () => {
+    const campfire = prepareCampfireScene(createModel(), createFlickerUniforms());
+    const clickable = campfire.root.getObjectByName("dog") as Mesh;
+    const unclickable = campfire.root.getObjectByName("terrain") as Mesh;
+    expect(clickable.raycast).toBe(Mesh.prototype.raycast);
+    expect(unclickable.raycast).not.toBe(Mesh.prototype.raycast);
   });
 
   it("names the missing node when the model is incomplete", () => {

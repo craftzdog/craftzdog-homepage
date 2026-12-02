@@ -1,36 +1,74 @@
 "use client";
 
 import { lazy, Suspense, useCallback, useState, useSyncExternalStore } from "react";
+import { useRouter } from "waku";
+import type { DioramaLink } from "./diorama-links";
+import { dioramaUiStore, useDioramaUiState } from "./diorama-ui-store";
+import { ObjectLabels } from "./object-labels";
+import { toRouteHref } from "./route-href";
+import { SceneErrorBoundary } from "./scene-error-boundary";
 
 const DioramaCanvas = lazy(() =>
   import("./diorama-canvas").then((module) => ({ default: module.DioramaCanvas })),
 );
 
+/** A still of the diorama, captured from the running site by `scripts/capture-diorama-stills.ts`. */
+export const DIORAMA_STILL_URL = "/images/diorama-still.jpg";
+
 const subscribeToNothing = () => () => {};
 const isInBrowser = () => true;
 const isOnServer = () => false;
 
+const markSceneReady = () => dioramaUiStore.setSceneStatus("ready");
+const markSceneFailed = () => dioramaUiStore.setSceneStatus("failed");
+
 /**
  * The stage layer: the diorama filling the viewport behind everything else.
  * Mount it once in the root layout so it never reloads when the route changes.
- * Shows the night sky colour until the model is ready, then fades the scene in.
+ * Shows the night sky colour until the model is ready, then fades the scene in;
+ * if the scene cannot be rendered, it shows a still image instead.
  */
 export function DioramaStage() {
   const isClient = useSyncExternalStore(subscribeToNothing, isInBrowser, isOnServer);
-  const [isReady, setIsReady] = useState(false);
-  const handleReady = useCallback(() => setIsReady(true), []);
+  const { sceneStatus, highlightedId } = useDioramaUiState();
+  const router = useRouter();
+  const [labels] = useState(() => new Map<string, HTMLElement>());
+
+  const openLink = useCallback(
+    (link: DioramaLink) => {
+      dioramaUiStore.clearHighlight();
+      dioramaUiStore.hideAll();
+      if (link.opensInNewTab) {
+        window.open(link.href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      void router.push(toRouteHref(link.href));
+    },
+    [router],
+  );
 
   return (
-    <div aria-hidden className="fixed inset-0 -z-10 bg-night-sky">
-      <div
-        className={`h-full w-full transition-opacity duration-1000 motion-reduce:transition-none ${isReady ? "opacity-100" : "opacity-0"}`}
-      >
-        {isClient && (
-          <Suspense fallback={null}>
-            <DioramaCanvas onReady={handleReady} />
-          </Suspense>
-        )}
-      </div>
+    <div
+      aria-hidden
+      data-diorama-status={sceneStatus}
+      className={`fixed inset-0 overflow-hidden bg-night-sky ${highlightedId ? "cursor-pointer" : ""}`}
+    >
+      {sceneStatus === "failed" ? (
+        <img src={DIORAMA_STILL_URL} alt="" className="h-full w-full object-contain" />
+      ) : (
+        <div
+          className={`h-full w-full transition-opacity duration-1000 motion-reduce:transition-none ${sceneStatus === "ready" ? "opacity-100" : "opacity-0"}`}
+        >
+          {isClient && (
+            <SceneErrorBoundary onError={markSceneFailed}>
+              <Suspense fallback={null}>
+                <DioramaCanvas onReady={markSceneReady} onOpen={openLink} labels={labels} />
+              </Suspense>
+            </SceneErrorBoundary>
+          )}
+        </div>
+      )}
+      <ObjectLabels labels={labels} />
     </div>
   );
 }

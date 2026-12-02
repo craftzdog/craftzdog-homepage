@@ -1,0 +1,84 @@
+import { expect, test } from "@playwright/test";
+
+const stage = "[data-diorama-status]";
+const SCENE_TIMEOUT_MS = 30_000;
+
+test.describe("Index page", () => {
+  test("shows the site name over the diorama", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(stage)).toHaveAttribute("data-diorama-status", "ready", {
+      timeout: SCENE_TIMEOUT_MS,
+    });
+    await expect(page.getByRole("link", { name: "Takuya Matsuyama" })).toBeVisible();
+  });
+
+  test("shows every clickable object with the ? button, and hides them with Escape", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const guideButton = page.getByRole("button", { name: "Show what you can click" });
+    const labels = page.locator("[data-object-label]");
+    await guideButton.click({ timeout: SCENE_TIMEOUT_MS });
+    await expect(guideButton).toHaveAttribute("aria-pressed", "true");
+    await expect(labels).toHaveCount(7);
+    for (const label of await labels.all()) {
+      await expect(label).toHaveCSS("opacity", "1");
+    }
+    await page.keyboard.press("Escape");
+    await expect(guideButton).toHaveAttribute("aria-pressed", "false");
+    await expect(labels.first()).toHaveCSS("opacity", "0");
+  });
+
+  test("lists every destination as a text link in the page's HTML", async ({ page }) => {
+    await page.goto("/");
+    const links = page.getByRole("navigation", { name: "Site" }).getByRole("link");
+    await expect(links).toHaveText([
+      "About me",
+      "Works",
+      "Videos",
+      "Blogs",
+      "Illustrations",
+      "Store",
+      "Uses",
+    ]);
+  });
+
+  test("reveals the text links on keyboard focus and labels the object", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Phones have no keyboard focus to test.");
+    await page.goto("/");
+    await expect(page.locator(stage)).toHaveAttribute("data-diorama-status", "ready", {
+      timeout: SCENE_TIMEOUT_MS,
+    });
+    const worksLink = page.getByRole("link", { name: "Works" });
+    await worksLink.focus();
+    await expect(worksLink).toBeVisible();
+    await expect(page.locator(stage).getByText("Works")).toHaveCSS("opacity", "1");
+  });
+
+  test("keeps the diorama mounted when a text link opens a page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(stage)).toHaveAttribute("data-diorama-status", "ready", {
+      timeout: SCENE_TIMEOUT_MS,
+    });
+    await page.locator("canvas").evaluate((canvas) => {
+      canvas.dataset.mountedBeforeNavigation = "true";
+    });
+    await page.getByRole("link", { name: "About me" }).dispatchEvent("click");
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.locator("canvas")).toHaveAttribute("data-mounted-before-navigation", "true");
+  });
+
+  test("shows a still image and a visible menu when the scene cannot load", async ({ page }) => {
+    await page.route("**/models/campfire.glb", (route) => route.abort());
+    await page.goto("/");
+    await expect(page.locator(stage)).toHaveAttribute("data-diorama-status", "failed", {
+      timeout: SCENE_TIMEOUT_MS,
+    });
+    await expect(page.locator(`${stage} img`)).toHaveAttribute("src", "/images/diorama-still.jpg");
+    await expect(page.getByRole("link", { name: "About me" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Show what you can click" })).toHaveCount(0);
+  });
+});

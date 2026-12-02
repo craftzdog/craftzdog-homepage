@@ -6,6 +6,8 @@ dist
 .DS_Store
 *.pem
 /resources/
+/test-results/
+/playwright-report/
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
