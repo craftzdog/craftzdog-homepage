@@ -32,7 +32,7 @@ export function ObjectLabels({ labels }: ObjectLabelsProps) {
     >
       <span
         data-object-label={link.id}
-        className={`block -translate-x-1/2 -translate-y-[calc(100%+0.5rem)] rounded-full bg-stone-950/80 px-3 py-1 text-sm font-bold whitespace-nowrap text-stone-50 shadow-lg transition-opacity duration-150 ${link.id === highlightedId ? "opacity-100" : "opacity-0"}`}
+        className={`block -translate-x-1/2 -translate-y-[calc(100%+0.5rem)] rounded-full bg-stone-950/80 px-4 py-1.5 text-lg font-bold whitespace-nowrap text-stone-50 shadow-lg transition-opacity duration-150 ${link.id === highlightedId ? "opacity-100" : "opacity-0"}`}
       >
         {link.label}
       </span>
