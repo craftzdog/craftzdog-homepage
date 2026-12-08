@@ -138,7 +138,7 @@ const OnTheWeb = () => (
         My YouTube channel (&gt;200k subs)
       </LinkCard>
       <LinkCard
-        href="https://www.inkdrop.app/"
+        href="https://www.inkdrop.app/?utm_source=craftz.dog&utm_medium=referral&utm_content=about"
         title="Inkdrop"
         image="/images/works/inkdrop_eyecatch.webp"
       >
