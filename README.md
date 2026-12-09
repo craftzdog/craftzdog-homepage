@@ -63,6 +63,6 @@ Check out [LICENSE](./LICENSE) for more detail.
 
 ---
 
-Looking for a Markdown note-taking app? Check out my app called Inkdrop:
+Struggling to reduce your understanding debt in agentic coding? Check out my note app, Inkdrop:
 
-[![Inkdrop](./inkdrop-banner.webp)](https://www.inkdrop.app/)
+[![Inkdrop](./public/images/works/inkdrop_banner.webp)](https://www.inkdrop.app/)
