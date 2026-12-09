@@ -63,6 +63,6 @@ Check out [LICENSE](./LICENSE) for more detail.
 
 ---
 
-Struggling to reduce your understanding debt in agentic coding? Check out my note app, Inkdrop:
+Struggling to reduce your cognitive debt in agentic coding? Check out my note app, Inkdrop:
 
-[![Inkdrop](./public/images/works/inkdrop_banner.webp)](https://www.inkdrop.app/)
+[![Inkdrop](./public/images/works/inkdrop_banner.webp)](https://www.inkdrop.app/?utm_source=github.com&utm_medium=referral&utm_content=craftzdog-homepage-readme)
